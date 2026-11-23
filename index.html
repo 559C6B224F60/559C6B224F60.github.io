@@ -1,0 +1,1706 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFTERIMAGE · 残像 — 三十二帧</title>
+<meta name="description" content="三十二帧，来自三十二部并不存在的电影。">
+<meta name="theme-color" content="#0a0908">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AFTERIMAGE">
+<link rel="canonical" href="https://559c6b224f60.github.io/">
+<meta property="og:title" content="AFTERIMAGE · 残像">
+<meta property="og:description" content="三十二帧，来自三十二部并不存在的电影。">
+<meta property="og:url" content="https://559c6b224f60.github.io/">
+<meta property="og:image" content="https://559c6b224f60.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/italiana.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-serif-sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/gallery/i-02-gilded-1920.webp" fetchpriority="high">
+<style>
+  @font-face{
+    font-family:"Italiana";
+    src:url("assets/fonts/italiana.woff2") format("woff2");
+    font-weight:400;font-style:normal;font-display:swap;
+  }
+  @font-face{
+    font-family:"Noto Serif SC";
+    src:url("assets/fonts/noto-serif-sc.woff2") format("woff2");
+    font-weight:300 400;font-style:normal;font-display:swap;
+  }
+
+  :root{
+    color-scheme:dark;
+    --ink:#0a0908;
+    --ink-2:#0f0e0c;
+    --paper:#eee8dd;
+    --paper-dim:#d8d1c3;
+    --muted:#9a948a;
+    --faint:#6d675f;
+    --gold:#c2a878;
+    --line:rgba(238,232,221,.12);
+    --line-strong:rgba(238,232,221,.22);
+    --serif-en:"Italiana",Didot,"Bodoni 72","Times New Roman",serif;
+    --serif-cn:"Noto Serif SC","Songti SC","Songti TC",serif;
+    --ease:cubic-bezier(.22,.61,.36,1);
+    --ease-out:cubic-bezier(.16,1,.3,1);
+    --ease-soft:cubic-bezier(.4,0,.2,1);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{background:var(--ink);scroll-behavior:smooth;scrollbar-gutter:stable}
+  body{
+    margin:0;background:var(--ink);color:var(--paper);
+    font-family:var(--serif-cn);font-weight:300;font-size:15px;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  ::selection{background:var(--gold);color:var(--ink)}
+  :focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{
+    position:fixed;top:12px;left:12px;z-index:200;padding:10px 14px;
+    background:var(--paper);color:var(--ink);font-size:12px;letter-spacing:.1em;
+    transform:translateY(-200%);transition:transform .25s var(--ease);
+  }
+  .skip:focus{transform:none}
+
+  /* ---------- fixed atmosphere ---------- */
+  .grain{
+    position:fixed;inset:-12%;z-index:90;pointer-events:none;
+    background-image:url("assets/grain.png");background-size:160px 160px;
+    opacity:.05;mix-blend-mode:overlay;
+    animation:grain 1.1s steps(5) infinite;
+  }
+  @keyframes grain{
+    0%{transform:translate3d(0,0,0)}
+    20%{transform:translate3d(-2%,1%,0)}
+    40%{transform:translate3d(1%,-2%,0)}
+    60%{transform:translate3d(-1%,2%,0)}
+    80%{transform:translate3d(2%,-1%,0)}
+    100%{transform:translate3d(0,0,0)}
+  }
+  .vignette{
+    position:fixed;inset:0;z-index:60;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 44%,transparent 54%,rgba(0,0,0,.42) 100%);
+  }
+
+  /* ---------- cursor ---------- */
+  .cursor{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0}
+  html.has-cursor .cursor{opacity:1}
+  html.has-cursor body,html.has-cursor body *{cursor:none!important}
+  .cursor-dot,.cursor-ring{
+    position:fixed;left:0;top:0;border-radius:50%;
+    transform:translate3d(-50%,-50%,0);
+  }
+  .cursor-dot{width:4px;height:4px;background:#fff;mix-blend-mode:difference}
+  .cursor-ring{
+    width:28px;height:28px;border:1px solid rgba(255,255,255,.72);
+    display:flex;align-items:center;justify-content:center;
+    mix-blend-mode:difference;
+    transition:width .35s var(--ease),height .35s var(--ease),border-color .35s var(--ease);
+  }
+  .cursor-label{
+    font-family:var(--serif-cn);font-size:10px;letter-spacing:.18em;
+    color:#fff;opacity:0;transition:opacity .3s var(--ease);
+  }
+  .cursor.is-view .cursor-ring{width:62px;height:62px}
+  .cursor.is-view .cursor-label{opacity:1}
+  .cursor.is-link .cursor-ring{width:40px;height:40px}
+  .cursor.is-down .cursor-ring{width:20px;height:20px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;min-height:100svh;display:flex;flex-direction:column;
+    padding:26px clamp(20px,3.4vw,52px) 36px;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;right:-10%;top:-20%;width:80vw;height:90vh;
+    background:radial-gradient(closest-side,rgba(194,168,120,.09),transparent 70%);
+    filter:blur(30px);pointer-events:none;
+  }
+  .hero-meta{
+    position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;
+    font-size:10px;letter-spacing:.26em;color:var(--muted);
+  }
+  .hero-meta .mark{display:inline-flex;align-items:center;gap:10px}
+  .hero-meta .mark::before{content:"";width:5px;height:5px;background:var(--gold);border-radius:50%}
+  .hero-grid{
+    position:relative;z-index:2;flex:1;width:100%;max-width:1480px;margin:0 auto;
+    display:grid;grid-template-columns:minmax(300px,.88fr) minmax(0,1.55fr);
+    gap:clamp(32px,5vw,76px);align-items:center;
+    padding:clamp(36px,7vh,84px) 0 0;
+  }
+  .hero-copy{min-width:0}
+  .hero-copy h1{
+    margin:0;font-family:var(--serif-en);font-weight:400;
+    font-size:clamp(64px,8.6vw,134px);line-height:.8;letter-spacing:.03em;
+    color:var(--paper);white-space:nowrap;
+  }
+  .hero-copy h1 .line{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+  .hero-copy h1 .word{
+    display:block;transform:translateY(112%);opacity:0;
+    animation:wordUp 1.7s var(--ease-out) .12s both;
+  }
+  .hero-copy h1 .line:nth-child(2) .word{animation-delay:.3s}
+  @keyframes wordUp{
+    0%{transform:translateY(112%);letter-spacing:.2em;opacity:0}
+    55%{opacity:1}
+    100%{transform:translateY(0);letter-spacing:.03em;opacity:1}
+  }
+  .hero-cn{
+    margin:clamp(18px,2.6vh,28px) 0 0;font-family:var(--serif-cn);
+    font-size:clamp(17px,2vw,25px);font-weight:300;letter-spacing:.52em;
+    color:var(--gold);text-indent:.1em;opacity:0;
+    animation:fadeUp 1.4s var(--ease-out) .78s both;
+  }
+  .hero-sub{
+    margin:14px 0 0;max-width:300px;font-size:12px;line-height:2.05;
+    letter-spacing:.16em;color:var(--muted);opacity:0;
+    animation:fadeUp 1.4s var(--ease-out) .95s both;
+  }
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .hero-scroll{
+    display:inline-flex;align-items:center;gap:14px;margin-top:clamp(28px,5vh,52px);
+    font-size:10px;letter-spacing:.3em;color:var(--paper-dim);opacity:0;
+    animation:fadeUp 1.4s var(--ease-out) 1.15s both;
+  }
+  .hero-scroll .line{
+    position:relative;display:block;width:1px;height:52px;background:var(--line-strong);overflow:hidden;
+  }
+  .hero-scroll .line::after{
+    content:"";position:absolute;left:0;top:0;width:1px;height:42%;
+    background:var(--gold);animation:scrollLine 2.8s ease-in-out infinite;
+  }
+  @keyframes scrollLine{
+    0%{transform:translateY(-100%)}
+    60%,100%{transform:translateY(260%)}
+  }
+  .hero-stage{position:relative;min-width:0}
+  .hero-stage::before{
+    content:"";position:absolute;inset:-7% -5%;z-index:-1;
+    background:radial-gradient(closest-side,rgba(194,168,120,.1),transparent 72%);
+    filter:blur(34px);pointer-events:none;
+  }
+  .screen{
+    position:relative;display:block;aspect-ratio:16/9;overflow:hidden;
+    background:#000;border:1px solid var(--line-strong);
+    box-shadow:0 44px 110px -42px #000,inset 0 0 90px rgba(0,0,0,.32);
+    animation:screenOn 1.6s var(--ease-out) both;
+  }
+  @keyframes screenOn{
+    0%{opacity:0;filter:brightness(2.4) blur(5px)}
+    16%{opacity:.55;filter:brightness(1.7)}
+    28%{opacity:.32}
+    44%{opacity:.92;filter:brightness(1.12)}
+    100%{opacity:1;filter:none}
+  }
+  .hero-slide{
+    position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+    opacity:0;transform:scale(1);
+    transition:opacity 2.3s var(--ease-soft),transform 9.5s linear;
+    will-change:opacity,transform;
+  }
+  .hero-slide.is-active{opacity:1;transform:scale(1.045)}
+  .screen::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(238,232,221,.08);
+  }
+  .screen-note{
+    display:flex;align-items:center;justify-content:space-between;gap:18px;
+    margin-top:13px;font-size:10px;letter-spacing:.16em;color:var(--muted);
+  }
+  .screen-note .cap{display:inline-flex;align-items:center;gap:10px;white-space:nowrap}
+  .screen-note .cap::before{content:"";width:16px;height:1px;background:var(--gold);opacity:.7}
+  .screen-bars{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  .screen-bars button{
+    width:24px;height:1px;padding:0;background:var(--line-strong);
+    transition:background .4s var(--ease),height .4s var(--ease);
+  }
+  .screen-bars button:hover{background:var(--paper-dim)}
+  .screen-bars button.is-active{background:var(--gold);height:2px}
+
+  /* ---------- prologue ---------- */
+  .prologue{
+    max-width:1480px;margin:0 auto;
+    padding:clamp(110px,17vh,210px) clamp(20px,3.4vw,52px);
+  }
+  .prologue-inner{
+    max-width:660px;margin-left:clamp(0px,16vw,260px);
+    padding-left:clamp(22px,3vw,40px);border-left:1px solid var(--line-strong);
+  }
+  .prologue-lead{
+    margin:0 0 20px;font-size:clamp(21px,2.3vw,29px);line-height:1.95;
+    letter-spacing:.04em;color:var(--paper);font-weight:300;
+  }
+  .prologue-body{
+    margin:0;font-size:13px;line-height:2.15;letter-spacing:.035em;color:var(--muted);
+  }
+
+  /* ---------- chapter ---------- */
+  .chapter{
+    max-width:1480px;margin:0 auto;
+    padding:clamp(96px,14vh,176px) clamp(20px,3.4vw,52px) 0;
+  }
+  .chapter-head{
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);
+    align-items:end;gap:32px;margin-bottom:clamp(34px,4.6vw,60px);
+    padding-bottom:26px;border-bottom:1px solid var(--line);
+  }
+  .h-en{
+    display:block;font-family:var(--serif-en);font-weight:400;
+    font-size:clamp(42px,5.2vw,78px);line-height:.96;letter-spacing:.04em;
+  }
+  .h-cn{
+    display:block;margin-top:13px;font-family:var(--serif-cn);font-weight:300;
+    font-size:clamp(13px,1.25vw,16px);letter-spacing:.42em;color:var(--gold);
+  }
+  .chapter-note{
+    margin:0 0 3px auto;max-width:280px;text-align:right;
+    font-size:12px;line-height:2.05;letter-spacing:.035em;color:var(--muted);
+  }
+  .plates{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(24px,3.2vw,46px)}
+  .plate{margin:0;min-width:0;transform:translate3d(0,var(--py,0px),0);will-change:transform}
+  .plate-link{display:block;position:relative}
+  .plate-lead{grid-column:2 / 12}
+  .plate-lead-r{grid-column:3 / 13}
+  .plate-a{grid-column:2 / 7}
+  .plate-b{grid-column:7 / 12;margin-top:clamp(38px,6vw,86px)}
+  .plate-c{grid-column:2 / 8;margin-top:clamp(28px,5vw,70px)}
+  .plate-d{grid-column:8 / 13}
+  .plate-e{grid-column:2 / 12;margin-top:clamp(20px,4vw,60px)}
+  .plates-iv .plate:nth-child(odd){grid-column:1 / 7}
+  .plates-iv .plate:nth-child(even){grid-column:7 / 13}
+  .plates-iv .plate:nth-child(1){margin-top:0}
+  .plates-iv .plate:nth-child(2){margin-top:clamp(40px,6vw,88px)}
+  .plates-iv .plate:nth-child(3){margin-top:clamp(12px,2vw,28px)}
+  .plates-iv .plate:nth-child(4){margin-top:0}
+  .plates-iv .plate:nth-child(5){margin-top:clamp(30px,4vw,58px)}
+  .plates-iv .plate:nth-child(6){margin-top:clamp(14px,2vw,26px)}
+  .media{
+    display:block;position:relative;aspect-ratio:16/9;overflow:hidden;
+    background-color:var(--ink-2);background-size:cover;background-position:center;
+    isolation:isolate;
+  }
+  .media img{
+    width:100%;height:100%;object-fit:cover;
+    opacity:0;filter:blur(14px) brightness(.72);clip-path:inset(3%);
+    transform:scale(1.06);
+    transition:opacity 1.15s var(--ease),filter 1.65s var(--ease),
+               clip-path 1.65s var(--ease-out),transform 1.65s var(--ease-out);
+  }
+  .plate.in .media img{opacity:1;filter:none;clip-path:inset(0);transform:scale(1.01)}
+  .plate.in .plate-link:hover .media img{transform:scale(1.035)}
+  .media::after{
+    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
+    background:radial-gradient(460px circle at var(--mx,50%) var(--my,50%),rgba(255,246,228,.15),transparent 62%);
+    mix-blend-mode:soft-light;opacity:0;transition:opacity .55s var(--ease);
+  }
+  .plate-link:hover .media::after{opacity:1}
+  .plate-cap{
+    position:relative;display:grid;grid-template-columns:66px 1fr;gap:4px 16px;
+    padding-top:13px;margin-top:14px;border-top:1px solid var(--line);
+    opacity:0;transform:translateY(10px);
+    transition:opacity 1s var(--ease) .12s,transform 1s var(--ease-out) .12s;
+  }
+  .plate.in .plate-cap{opacity:1;transform:none}
+  .plate-cap::after{
+    content:"";position:absolute;left:0;top:-1px;width:0;height:1px;
+    background:var(--gold);transition:width .9s var(--ease);
+  }
+  .plate-link:hover .plate-cap::after{width:72px}
+  .cap-index{
+    grid-row:1 / 3;padding-top:1px;font-family:var(--serif-en);
+    font-size:11.5px;letter-spacing:.18em;color:var(--gold);
+  }
+  .cap-title{font-size:16px;letter-spacing:.17em;color:var(--paper)}
+  .cap-line{font-size:12px;line-height:1.85;letter-spacing:.03em;color:var(--muted)}
+
+  /* ---------- footer ---------- */
+  .footer{
+    max-width:1480px;margin:clamp(110px,17vh,200px) auto 0;
+    padding:40px clamp(20px,3.4vw,52px) 48px;border-top:1px solid var(--line);
+  }
+  .footer-inner{display:grid;grid-template-columns:1fr auto;gap:36px;align-items:end}
+  .footer-mark{
+    font-family:var(--serif-en);font-size:clamp(26px,3vw,40px);
+    letter-spacing:.08em;color:var(--paper-dim);
+  }
+  .footer-mark span{
+    display:block;margin-top:10px;font-family:var(--serif-cn);
+    font-size:11px;letter-spacing:.4em;color:var(--gold);
+  }
+  .footer-meta{text-align:right;font-size:10.5px;line-height:2.15;letter-spacing:.09em;color:var(--muted)}
+  .footer-meta .credit{color:var(--gold)}
+  .footer-meta .top-link{display:inline-block;margin-top:10px;border-bottom:1px solid var(--line-strong);transition:color .3s,border-color .3s}
+  .footer-meta .top-link:hover{color:var(--gold);border-color:var(--gold)}
+
+  /* ---------- fixed reel ---------- */
+  .reel{
+    position:fixed;left:clamp(16px,3vw,36px);bottom:25px;z-index:65;
+    display:flex;align-items:center;gap:11px;pointer-events:none;
+    font-size:9px;letter-spacing:.18em;color:var(--muted);
+    opacity:0;transform:translateY(8px);
+    transition:opacity .6s var(--ease),transform .6s var(--ease);
+  }
+  .reel.is-on{opacity:1;transform:none}
+  .reel b{font-family:var(--serif-en);font-weight:400;font-size:12px;color:var(--paper)}
+  .reel .name{max-width:14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .reel .bar{display:block;width:54px;height:1px;background:var(--line-strong);overflow:hidden}
+  .reel .bar i{display:block;width:100%;height:100%;background:var(--gold);transform:scaleX(var(--p,0));transform-origin:left}
+
+  /* ---------- index button ---------- */
+  .index-btn{
+    position:fixed;right:clamp(16px,3vw,32px);bottom:21px;z-index:66;
+    display:inline-flex;align-items:center;gap:10px;
+    padding:10px 15px 10px 13px;border:1px solid var(--line-strong);border-radius:999px;
+    background:rgba(10,9,8,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    font-size:9px;letter-spacing:.24em;color:var(--paper-dim);
+    transition:border-color .4s,color .4s,background .4s,opacity .4s;
+  }
+  .index-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(10,9,8,.82)}
+  .index-icon{display:grid;grid-template-columns:1fr 1fr;gap:2px;width:10px;height:10px}
+  .index-icon i{display:block;background:currentColor}
+  .is-locked .index-btn{opacity:0;pointer-events:none}
+
+  /* ---------- shared dialog base ---------- */
+  .sheet,.viewer{
+    position:fixed;inset:0;z-index:80;
+    opacity:0;visibility:hidden;
+    transition:opacity .45s var(--ease),visibility 0s .45s;
+  }
+  .sheet.is-open,.viewer.is-open{opacity:1;visibility:visible;transition:opacity .45s var(--ease),visibility 0s 0s}
+  html.is-locked,html.is-locked body{overflow:hidden}
+
+  /* ---------- index sheet ---------- */
+  .sheet{background:rgba(8,8,7,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);overflow-y:auto;z-index:80}
+  .sheet-inner{max-width:1440px;margin:0 auto;padding:clamp(20px,4vw,46px)}
+  .sheet-head{
+    position:sticky;top:0;z-index:2;display:flex;align-items:baseline;justify-content:space-between;gap:20px;
+    padding:14px 0 22px;
+    background:linear-gradient(to bottom,rgba(8,8,7,.99),rgba(8,8,7,.88) 68%,transparent);
+  }
+  .sheet-head h2{
+    margin:0;font-family:var(--serif-en);font-weight:400;
+    font-size:clamp(28px,3.4vw,44px);letter-spacing:.06em;
+  }
+  .sheet-head h2 span{
+    margin-left:16px;font-family:var(--serif-cn);font-size:11px;
+    letter-spacing:.32em;color:var(--gold);
+  }
+  .sheet-close{
+    font-size:10px;letter-spacing:.22em;color:var(--muted);
+    border-bottom:1px solid transparent;padding-bottom:3px;
+    transition:color .3s,border-color .3s;
+  }
+  .sheet-close:hover{color:var(--gold);border-color:var(--gold)}
+  .sheet-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,2.2vw,28px)}
+  .sheet-item{display:block;opacity:0;transform:translateY(14px)}
+  .sheet.is-open .sheet-item{
+    opacity:1;transform:none;
+    transition:opacity .7s var(--ease),transform .7s var(--ease-out);
+    transition-delay:calc(var(--i) * 28ms);
+  }
+  .sheet-img{display:block;aspect-ratio:16/9;overflow:hidden;background:var(--ink-2)}
+  .sheet-img img{width:100%;height:100%;object-fit:cover;opacity:.86;transition:transform 1s var(--ease),opacity .5s}
+  .sheet-item:hover .sheet-img img{transform:scale(1.03);opacity:1}
+  .sheet-cap{display:flex;justify-content:space-between;gap:10px;padding-top:10px;font-size:10.5px;letter-spacing:.14em;color:var(--muted)}
+  .sheet-cap .n{font-family:var(--serif-en);color:var(--gold)}
+  .sheet-cap .t{font-family:var(--serif-cn);color:var(--paper-dim)}
+
+  /* ---------- viewer ---------- */
+  .viewer{
+    z-index:70;display:flex;flex-direction:column;
+    padding:18px clamp(16px,3vw,36px) 14px;
+  }
+  .viewer-bg{
+    position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 38%,#15120e 0%,#080807 58%,#050504 100%);
+    opacity:0;transition:opacity .6s var(--ease) .05s;
+  }
+  .viewer.is-open .viewer-bg{opacity:1}
+  .viewer-top{
+    position:relative;z-index:2;flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;
+    gap:20px;padding-bottom:10px;font-size:9px;letter-spacing:.22em;color:var(--muted);
+    opacity:0;transform:translateY(8px);
+    transition:opacity .6s var(--ease) .18s,transform .6s var(--ease-out) .18s;
+  }
+  .viewer.is-open .viewer-top{opacity:1;transform:none}
+  .viewer-brand{font-family:var(--serif-en);font-size:14px;letter-spacing:.16em;color:var(--paper-dim)}
+  .viewer-count{font-family:var(--serif-en);font-size:12px;letter-spacing:.2em;color:var(--gold)}
+  .viewer-close{
+    display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.2em;color:var(--paper-dim);
+    transition:color .3s;
+  }
+  .viewer-close::before{content:"";width:13px;height:13px;background:
+    linear-gradient(45deg,transparent 46%,currentColor 46%,currentColor 54%,transparent 54%),
+    linear-gradient(-45deg,transparent 46%,currentColor 46%,currentColor 54%,transparent 54%);opacity:.7}
+  .viewer-close:hover{color:var(--gold)}
+  .viewer-stage{
+    position:relative;z-index:1;flex:1 1 auto;min-height:0;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .viewer-stage img{
+    width:auto;height:auto;max-width:100%;max-height:100%;
+    object-fit:contain;background:#000;
+    box-shadow:0 34px 110px -34px #000;
+  }
+  .viewer-info{
+    position:relative;z-index:2;flex:0 0 auto;padding-top:12px;text-align:center;
+    opacity:0;transform:translateY(8px);
+    transition:opacity .6s var(--ease) .18s,transform .6s var(--ease-out) .18s;
+  }
+  .viewer.is-open .viewer-info{opacity:1;transform:none}
+  .viewer-title-row{display:flex;align-items:baseline;justify-content:center;gap:14px;flex-wrap:wrap}
+  .viewer-title-row h2{
+    margin:0;font-family:var(--serif-en);font-weight:400;
+    font-size:clamp(21px,2.3vw,31px);letter-spacing:.07em;
+  }
+  .viewer-cn{font-size:12px;letter-spacing:.26em;color:var(--gold)}
+  .viewer-series{font-size:9px;letter-spacing:.24em;color:var(--muted)}
+  .viewer-desc{margin:5px 0 0;font-size:11px;line-height:1.8;letter-spacing:.04em;color:var(--muted)}
+  .viewer-nav{
+    position:absolute;top:50%;z-index:3;width:56px;height:56px;margin-top:-28px;
+    display:flex;align-items:center;justify-content:center;border-radius:50%;
+    color:var(--paper-dim);transition:background .3s,color .3s;
+  }
+  .viewer-nav:hover{background:rgba(238,232,221,.07);color:var(--paper)}
+  .viewer-nav::before{content:"";width:9px;height:9px;border-left:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg)}
+  .viewer-nav.next::before{transform:rotate(-135deg)}
+  .viewer-nav.prev{left:clamp(4px,1.4vw,20px)}
+  .viewer-nav.next{right:clamp(4px,1.4vw,20px)}
+  .filmstrip{
+    position:relative;z-index:2;flex:0 0 auto;display:flex;gap:7px;
+    overflow-x:auto;padding:10px 2px 2px;margin:0 auto;width:max-content;max-width:100%;
+    scrollbar-width:none;-ms-overflow-style:none;
+    mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);
+    opacity:0;transform:translateY(8px);
+    transition:opacity .6s var(--ease) .18s,transform .6s var(--ease-out) .18s;
+  }
+  .viewer.is-open .filmstrip{opacity:1;transform:none}
+  .filmstrip::-webkit-scrollbar{display:none}
+  .film-item{
+    flex:0 0 auto;width:82px;aspect-ratio:16/9;padding:0;overflow:hidden;
+    border:1px solid transparent;opacity:.42;
+    transition:opacity .4s var(--ease),border-color .4s var(--ease);
+  }
+  .film-item img{width:100%;height:100%;object-fit:cover;filter:grayscale(.25)}
+  .film-item.is-active{opacity:1;border-color:var(--gold)}
+  .film-item.is-active img{filter:none}
+  .film-item:hover{opacity:.82}
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease-out)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 1100px){
+    .sheet-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (max-width: 900px){
+    .hero{min-height:auto;padding-bottom:44px}
+    .hero-grid{grid-template-columns:1fr;gap:clamp(30px,6vh,52px);padding-top:clamp(30px,7vh,64px);align-items:start}
+    .hero-copy h1{font-size:clamp(64px,15vw,104px)}
+    .hero-cn{margin-top:16px}
+    .hero-sub{max-width:360px}
+    .hero-scroll{margin-top:24px}
+    .hero-stage{width:100%}
+    .prologue-inner{margin-left:0;max-width:620px}
+    .chapter-head{grid-template-columns:1fr;gap:18px;align-items:start}
+    .chapter-note{text-align:left;margin:0;max-width:420px}
+    .plates{gap:24px}
+    .plate-lead,.plate-lead-r,.plate-a,.plate-b,.plate-c,.plate-d{grid-column:1 / -1}
+    .plate-b,.plate-c,.plates-iv .plate:nth-child(n){margin-top:0}
+    .plates-iv .plate:nth-child(odd),.plates-iv .plate:nth-child(even){grid-column:1 / -1}
+    .footer-inner{grid-template-columns:1fr;gap:26px;align-items:start}
+    .footer-meta{text-align:left}
+    .viewer-nav{display:none}
+    .film-item{width:68px}
+  }
+  @media (max-width: 700px){
+    .sheet-grid{grid-template-columns:repeat(2,1fr)}
+    .sheet-head h2 span{display:block;margin:8px 0 0}
+    .reel{display:none}
+    .index-btn{padding:9px 13px}
+    .grain{opacity:.035}
+    .viewer{padding:14px 14px 10px}
+    .viewer-brand{display:none}
+    .viewer-top{justify-content:space-between}
+    .viewer-stage{flex:0 0 auto;margin-top:auto}
+    .viewer-stage img{max-height:60svh}
+    .viewer-info{padding-top:8px}
+    .viewer-desc{max-width:88vw;margin-left:auto;margin-right:auto}
+    .filmstrip{margin-top:auto}
+  }
+  @media (max-width: 480px){
+    .hero-copy h1{font-size:clamp(58px,17vw,82px)}
+    .hero-cn{font-size:17px;letter-spacing:.44em}
+    .chapter{padding-top:78px}
+    .h-en{font-size:clamp(36px,11vw,50px)}
+    .cap-title{font-size:14px}
+    .cap-line{font-size:10.5px}
+    .sheet-inner{padding:16px}
+    .sheet-grid{gap:14px}
+    .film-item{width:58px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{
+      animation-duration:.01ms!important;animation-iteration-count:1!important;
+      transition-duration:.01ms!important;
+    }
+    .hero-copy h1 .word,.hero-cn,.hero-sub,.hero-scroll{opacity:1;transform:none}
+    .reveal,.plate-cap{opacity:1;transform:none}
+    .media img{opacity:1;filter:none;clip-path:none;transform:none}
+    .grain{display:none}
+    .cursor{display:none}
+    .plate{transform:none!important}
+  }
+</style>
+<noscript>
+<style>
+  .media img{opacity:1!important;filter:none!important;clip-path:none!important;transform:none!important}
+  .plate-cap,.reveal{opacity:1!important;transform:none!important}
+  .reel,.index-btn,.cursor,.grain{display:none!important}
+  .hero-copy h1 .word,.hero-cn,.hero-sub,.hero-scroll{opacity:1!important;transform:none!important}
+  .hero-slide:first-child{opacity:1}
+</style>
+</noscript>
+</head>
+<body>
+<a class="skip" href="#main">跳到作品</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true">
+  <span class="cursor-ring"><span class="cursor-label">看</span></span>
+  <span class="cursor-dot"></span>
+</div>
+
+<header class="hero" id="top">
+  <div class="hero-meta">
+    <span class="mark">三十二帧</span>
+    <span>2026</span>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <h1>
+        <span class="sr-only">AFTERIMAGE</span>
+        <span class="line" aria-hidden="true"><span class="word">AFTER</span></span>
+        <span class="line" aria-hidden="true"><span class="word">IMAGE</span></span>
+      </h1>
+      <p class="hero-cn">残像</p>
+      <p class="hero-sub">来自三十二部并不存在的电影</p>
+      <a class="hero-scroll" href="#prologue" aria-label="向下浏览">
+        <span class="line" aria-hidden="true"></span>
+        <span>继续</span>
+      </a>
+    </div>
+
+    <div class="hero-stage">
+      <a class="screen" id="heroScreen" href="assets/gallery/i-02-gilded-1920.webp" data-work="i-02" data-cursor="view" aria-label="查看 GILDED 鎏金">
+                <img class="hero-slide is-active" src="assets/gallery/i-02-gilded-1920.webp" alt="" data-work="i-02" width="1920" height="1080" decoding="async" fetchpriority="high">
+        <img class="hero-slide" src="assets/gallery/i-01-glasswing-1920.webp" alt="" data-work="i-01" width="1920" height="1080" decoding="async" fetchpriority="low">
+        <img class="hero-slide" src="assets/gallery/ii-01-margin-1920.webp" alt="" data-work="ii-01" width="1920" height="1080" decoding="async" fetchpriority="low">
+        <img class="hero-slide" src="assets/gallery/viii-01-pink-ocean-1920.webp" alt="" data-work="viii-01" width="1920" height="1080" decoding="async" fetchpriority="low">
+      </a>
+      <div class="screen-note">
+        <span class="cap" id="heroCaption">I · 02 — GILDED 鎏金</span>
+        <span class="screen-bars" role="group" aria-label="首页画面">
+          <button type="button" data-slide="0" class="is-active" aria-label="GILDED 鎏金"></button>
+          <button type="button" data-slide="1" aria-label="GLASSWING 璃翼"></button>
+          <button type="button" data-slide="2" aria-label="MARGIN 页边"></button>
+          <button type="button" data-slide="3" aria-label="PINK OCEAN 粉海"></button>
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="prologue" id="prologue" data-chapter="序" data-cn="AFTERIMAGE">
+    <div class="prologue-inner reveal">
+      <p class="prologue-lead">三十二帧，来自三十二部并不存在的电影。</p>
+      <p class="prologue-body">没有前后，也没有解释。它们只是停在那里——光落在发梢、书页和猫的背上，像闭眼之后仍然留在视野里的残像。</p>
+    </div>
+  </section>
+
+    <section class="chapter" id="series-i" data-chapter="I" data-cn="亮色少女">
+    <header class="chapter-head reveal">
+      <h2>
+        <span class="h-en">LUMINOUS</span>
+        <span class="h-cn">亮色少女</span>
+      </h2>
+      <p class="chapter-note">逆光、玻璃、白叶。六帧，关于被照亮的事物。</p>
+    </header>
+    <div class="plates">
+      <figure class="plate plate-lead">
+        <a class="plate-link" href="assets/gallery/i-01-glasswing-1920.webp" data-work="i-01" data-cursor="view" aria-label="查看 GLASSWING 璃翼">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBQCdASogABIAPt1kqk+opaOiKAqpEBuJaQDN/YxZPbngEFgFiCH46vhO6GUbcqN3H9Sh0AD++RhwxSDB+ctHoZDPbba+Wz2fd7HXv6uDnQOvbF4TLowNMVWNjK2kwvnmUZhKW6OG65FscsT032MzVFuk/eIJY5zree0h6+MY1UikZKAsDpuZfs11c7sXLUl0PiYtj0yuapmav4OY/XU17H31Q4Mv/Dokh47uKyXje30frNsxaSftIA5gzr2CfbCd0RnKLG40ljCkSVIJw1P+1rVEIzKPmAAAAA==')">
+            <img src="assets/gallery/i-01-glasswing-800.webp" srcset="assets/gallery/i-01-glasswing-800.webp 800w, assets/gallery/i-01-glasswing-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1080" alt="银发少女在白色叶影与逆光中伸出手，一只玻璃质感的蝴蝶停在指尖。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">I · 01</span>
+            <span class="cap-title">璃翼</span>
+            <span class="cap-line">银发少女伸出手，玻璃蝶停在指尖。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-a">
+        <a class="plate-link" href="assets/gallery/i-02-gilded-1920.webp" data-work="i-02" data-cursor="view" aria-label="查看 GILDED 鎏金">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABwBQCdASogABIAPt1ep0yopSOiMAgBEBuJYwCdAywBk2yeNf4YSHLkALeK7P/hvXrfZVkAAP7r8FIGlOnZwOUoHiJFcjOxmZNRX1WHG+fwSbdb9U1Gu2FnL+zyWNLyn3KBWOUygf7kRDuAp4AyzDdJLYYAxwKSdaSW4F5TCGHx2DNDFZ6iPo2niopTepaI9iF5ohvIFOgjNMQDoVWj8N22gyME1QTu5JCFOkXMhduzi1Ht7ZY33zn5bsA3YWhArVzid/gA')">
+            <img src="assets/gallery/i-02-gilded-800.webp" srcset="assets/gallery/i-02-gilded-800.webp 800w, assets/gallery/i-02-gilded-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="金发少女坐在鎏金镜框与白鸽之间，暖金色逆光穿过树叶。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">I · 02</span>
+            <span class="cap-title">鎏金</span>
+            <span class="cap-line">白鸽穿过金色的尘埃，镜框里没有镜子。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-b">
+        <a class="plate-link" href="assets/gallery/i-03-liquid-light-1920.webp" data-work="i-03" data-cursor="view" aria-label="查看 LIQUID LIGHT 液态光">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACQBQCdASogABIAPt1iqU+opSOiKAqpEBuJYwC7AYvXUuxJjmkAiD7UaYFIGBWmKyutSX5kAAD+9zhz06HyI5i23yH6UcENMQUSB77D32v8T+hQCfl2wdRzrzrkCYfvVODMem6lEO1fE/QdgOFMMOt/tT03L/qTr8RAel2oEbqPqRS1on3mRoaCNexyPUBUJJ0OCRiE/wjmfbWZE+PbXGITkMsaZYMaE/uRRTXgefH44bcp1n3dpLOBUC4DvigAAAA=')">
+            <img src="assets/gallery/i-03-liquid-light-800.webp" srcset="assets/gallery/i-03-liquid-light-800.webp 800w, assets/gallery/i-03-liquid-light-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="冰蓝发色的少女立在浅水与巨型蓝叶之间，水面泛着涟漪。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">I · 03</span>
+            <span class="cap-title">液态光</span>
+            <span class="cap-line">水面把蓝叶折成第二片森林。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-c">
+        <a class="plate-link" href="assets/gallery/i-04-petal-storm-1920.webp" data-work="i-04" data-cursor="view" aria-label="查看 PETAL STORM 花岚">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBACdASogABIAPt1irE8opaSiKAqpEBuJZwDN/Yw7VnW1PTMKx9TN+oJkow0fQQAA/vCL0S5r2XY5ZJBiBi4QFoqcbeB1IlKj1YyfJK7G61Ovtz1z1gyt7puSRTgwv3xo2vVyBAC3UQWyll8801f1OeYbiu8hRGEIP4wGBS83kYYesen4lh9FKXiIpZGeljNzWdkObz8hFt8A52d2kwHb/yo5WeDQ+eqBom9IxKZZhf3xfCif8DI4L6TAAA==')">
+            <img src="assets/gallery/i-04-petal-storm-800.webp" srcset="assets/gallery/i-04-petal-storm-800.webp 800w, assets/gallery/i-04-petal-storm-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="白色花雨中回旋的银发少女，身旁悬着玻璃风铃。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">I · 04</span>
+            <span class="cap-title">花岚</span>
+            <span class="cap-line">白色花雨里，玻璃风铃替她响了一声。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-d">
+        <a class="plate-link" href="assets/gallery/i-05-aquarium-1920.webp" data-work="i-05" data-cursor="view" aria-label="查看 AQUARIUM 水族箱">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACwBQCdASogABIAPt1ep0yopSOiMAgBEBuJQBYj7khd3Tq4O4WEBTy4bGEo9yO/b7tQhFAPMQAA/nFqfqMEvJnvXBmu/9/Jl5M5fWZdt0r0SpM8s/jzto66cSH5aOLpMFKR3uVwJS7oOHw6RrIsixr6RJmVOKVS7DVD4OLtUSAQC79o7eAEeD4zRUlAjGiSa1qP+263RkxViGBWEKkvuNjZmKw5RHicb0VWyGQErh7FNdq25IrQFMF+f/2AMg9nSXqb+oAA')">
+            <img src="assets/gallery/i-05-aquarium-800.webp" srcset="assets/gallery/i-05-aquarium-800.webp 800w, assets/gallery/i-05-aquarium-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="玻璃水廊中漂浮的鱼群与冰蓝发色的少女。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">I · 05</span>
+            <span class="cap-title">水族箱</span>
+            <span class="cap-line">鱼群从玻璃走廊里游过，她停在水的这一边。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-e">
+        <a class="plate-link" href="assets/gallery/i-06-mirror-garden-1920.webp" data-work="i-06" data-cursor="view" aria-label="查看 MIRROR GARDEN 镜园">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABwBQCdASogABIAPt1aqU6opKOiMBgIARAbiWcAuDAOn57Bl074Ga7Fb3gSDcaSC+uxYDccAP4Vp68+gI7xqjyLFQFNMRusGEhCaRSo1UrRu1oGUsBydZtZ8cAJO1cV6ymqcZvaw47gDGdJou1WOpUDIgqwDlKx1bUKUSn0of/MPZ3RzLwULknHICZz0VKXx6TSxMYb+MHY5oQCvU+KG0D0rRgu5JW7thfi6BNy9tGqwzFjFt1jRzFL6NqHvAAA')">
+            <img src="assets/gallery/i-06-mirror-garden-800.webp" srcset="assets/gallery/i-06-mirror-garden-800.webp 800w, assets/gallery/i-06-mirror-garden-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1080" alt="白玫瑰温室中的古镜，镜面里映出另一片星空。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">I · 06</span>
+            <span class="cap-title">镜园</span>
+            <span class="cap-line">白玫瑰温室里，古镜照见另一片星空。</span>
+          </span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="series-ii" data-chapter="II" data-cn="文学少女与猫">
+    <header class="chapter-head reveal">
+      <h2>
+        <span class="h-en">THE READER</span>
+        <span class="h-cn">文学少女与猫</span>
+      </h2>
+      <p class="chapter-note">书页、猫，和午后慢慢落下的灰尘。六帧。</p>
+    </header>
+    <div class="plates">
+      <figure class="plate plate-lead-r">
+        <a class="plate-link" href="assets/gallery/ii-01-margin-1920.webp" data-work="ii-01" data-cursor="view" aria-label="查看 MARGIN 页边">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASogABIAPt1epkyopSOiMAgBEBuJZQC+SywBtJYvNSfyGigQSooSsk9wvyoamccs3AD+8MeHdxqcD1bXRPEFlFkrtYI7umCHb9S8LWar9lvpWaHGE+NcYc4mbtYNaqe973yCcC7V/ZkuQpzmGoa7ztPW1HVWtgqP0lXsA5kTpu3eOgAaKzOir7KQQlRiFmG3UOjtJJDJpWBJYf6ep5XeAA==')">
+            <img src="assets/gallery/ii-01-margin-800.webp" srcset="assets/gallery/ii-01-margin-800.webp 800w, assets/gallery/ii-01-margin-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1080" alt="旧图书馆的窗边，黑发少女低头读书，银灰色猫卧在窗台上。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">II · 01</span>
+            <span class="cap-title">页边</span>
+            <span class="cap-line">窗边的书翻到一半，猫替她守着剩下的页。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-a">
+        <a class="plate-link" href="assets/gallery/ii-02-epistle-1920.webp" data-work="ii-02" data-cursor="view" aria-label="查看 EPISTLE 书信">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBQCdASogABIAPt1grE8opSSiKAqpEBuJZQDE2DTDR46whvNhWQNCotTabgVfnyYAAP7nzr+/du+iRDpYNJ8xCeKXArDuy/rV4a0webXqgQ5bY+FUZibyh2ktuMbGmNq6CVzdc7VgP6Dp1wyxRLdo+Rh5SzzYryyxJhyQqVbKyYXdZM/DsIcXfUzwEcTnzWm7TqD6CuM/eSm2mMRP5om4nE/FqgHguUlXoyt4AAA=')">
+            <img src="assets/gallery/ii-02-epistle-800.webp" srcset="assets/gallery/ii-02-epistle-800.webp 800w, assets/gallery/ii-02-epistle-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="海边紫阳花庭园里，少女坐在石阶上写信，白猫卧在膝边。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">II · 02</span>
+            <span class="cap-title">书信</span>
+            <span class="cap-line">紫阳花开到海边，信还没有写完。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-b">
+        <a class="plate-link" href="assets/gallery/ii-03-gilt-1920.webp" data-work="ii-03" data-cursor="view" aria-label="查看 GILT 金页">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAABwBgCdASogABIAPt1apkyopSOiMAgBEBuJYwCsG1/igAugHXbNtb5dvq6zb/yQZxfhAknH9w7T4W66MoAA/tJUUAyIG0kGwhi6RXBwW13QG46aFkZSvY+FnNHSAF+dBknq4JvyKosmCUexxijUFcGzFOCstf7da3bW7nB4j48hPQTjrjNgfeT6PWuDo6a4VKiGrhRGWEUS4SXZera9qTMSWZTVZgQJyM7WOk7H5yOki8AdWXlr+ZEemnfWGNiWjNvU5L4XS3kQPa+IZZbUvl3LIcDH0MCpeNfCVgOeQfPkaw68h4AAAA==')">
+            <img src="assets/gallery/ii-03-gilt-800.webp" srcset="assets/gallery/ii-03-gilt-800.webp 800w, assets/gallery/ii-03-gilt-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="金叶逆光下，少女捧着旧书与琥珀小瓶，猫从叶隙间探出头。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">II · 03</span>
+            <span class="cap-title">金页</span>
+            <span class="cap-line">金叶把光筛碎，猫从缝隙里看她。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-c">
+        <a class="plate-link" href="assets/gallery/ii-04-inkstone-1920.webp" data-work="ii-04" data-cursor="view" aria-label="查看 INKSTONE 砚">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBQCdASogABIAPt1eqE6opSOiMBgIARAbiWUAyrQQNl1yeKn8r9xO7PGgjWEUl3py6ogA/uZn0NeobjFCDWhVQKvqSlsckW2XngoXu3+R+l6H0rIeIaeUZZz9/n00ePVukjZlrZaCHSgzqV8sj14LReuBE/8+vJXDeq0QEDaZyboRVfCJd8pPugoljQnRgkYAAA==')">
+            <img src="assets/gallery/ii-04-inkstone-800.webp" srcset="assets/gallery/ii-04-inkstone-800.webp 800w, assets/gallery/ii-04-inkstone-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="雨窗下的书桌，少女研墨写字，猫睡在书堆上。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">II · 04</span>
+            <span class="cap-title">砚</span>
+            <span class="cap-line">雨落在窗上，墨在水里慢慢化开。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-d">
+        <a class="plate-link" href="assets/gallery/ii-05-bookmark-1920.webp" data-work="ii-05" data-cursor="view" aria-label="查看 BOOKMARK 书签">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAACwBACdASogABIAPt1gqE4opaOiMBgIARAbiUAToAZDX7uDeApgwSsmsdaZvF4AAPwOAVpctvMxt33DoqWq+gyYMAYghJiHVos3rtlQlDh5yrpLHOdLJI99X0Yieoq/WdvPWs3l8B9ET7IykxgtrX/bhwgJX77HUr5TYQik+fEiVGSFZLGjlZbfmRjXOnwLyy4QhpDASEIZe6Cww65kV0GGHPB4Nq+b4GSpxvA0g6z1Reh39H0nnnaVgMewXPN9g9crXXuhNp/TesVwQe1cK4yne7Yoxl2R2/4LdGJ44vgwAA==')">
+            <img src="assets/gallery/ii-05-bookmark-800.webp" srcset="assets/gallery/ii-05-bookmark-800.webp 800w, assets/gallery/ii-05-bookmark-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="旧火车包厢里，少女读书，猫蜷在藤篮中。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">II · 05</span>
+            <span class="cap-title">书签</span>
+            <span class="cap-line">火车过站时，书页停在同一个地方。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-e">
+        <a class="plate-link" href="assets/gallery/ii-06-lantern-1920.webp" data-work="ii-06" data-cursor="view" aria-label="查看 LANTERN 灯">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASogABIAPt1gp0yopaOiMAgBEBuJYwCsABivD6wksOQfzUp8LnYOBInNEZ4AAP7xbS3jXxNQHK74uicG60Qk5PiSxhoINO1zevDlB/a5DccnyZ/0NqacjR1BoTDKW0NI8gatQWlxtFGH4XOlcfCQ6WCqWwpZaZxhZVkPTBKEZ9FRZo9B/566LAs6YOPTThV9V5F06BN72W2YMFH2JwAAAA==')">
+            <img src="assets/gallery/ii-06-lantern-800.webp" srcset="assets/gallery/ii-06-lantern-800.webp 800w, assets/gallery/ii-06-lantern-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1080" alt="夜晚旧书店的纸灯下，少女读书，猫卧在膝上。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">II · 06</span>
+            <span class="cap-title">灯</span>
+            <span class="cap-line">旧书店的纸灯亮到很晚，猫先睡着了。</span>
+          </span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="series-iii" data-chapter="III" data-cn="九十年代">
+    <header class="chapter-head reveal">
+      <h2>
+        <span class="h-en">RETRO ANIME</span>
+        <span class="h-cn">九十年代</span>
+      </h2>
+      <p class="chapter-note">九十年代的夜，紫青的灯，和还没有到站的末班车。四帧。</p>
+    </header>
+    <div class="plates">
+      <figure class="plate plate-lead">
+        <a class="plate-link" href="assets/gallery/iii-01-last-train-1920.webp" data-work="iii-01" data-cursor="view" aria-label="查看 LAST TRAIN 末班车">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASogABIAPt1orFEopaQiqAgBEBuJQBibDboMfByJM77SeGXWIMLoAP71lIPhweQGPaSlabVsjZpITt1Z4axUFekJ8B/4EaUrUWV8PN3medDrE1N0gsY4a4JpCOlBbxyUObtj4YIoPDB1lXrzQku3BfmJ+ZUdFjWugNYTeIi3Zp8LxNzNyHgkoKvLl010md5eMEeAd8AAAAA=')">
+            <img src="assets/gallery/iii-01-last-train-800.webp" srcset="assets/gallery/iii-01-last-train-800.webp 800w, assets/gallery/iii-01-last-train-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1080" alt="九十年代动画风格的午夜站台，少女独自等车，紫青色灯光。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">III · 01</span>
+            <span class="cap-title">末班车</span>
+            <span class="cap-line">末班车驶离之后，站台还留着紫色的回声。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-a">
+        <a class="plate-link" href="assets/gallery/iii-02-last-bus-1920.webp" data-work="iii-02" data-cursor="view" aria-label="查看 LAST BUS 末班巴士">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPt1kp02opaOiMBgIARAbiUAWnQaNMUSzXe/yo5rbPcQv/EHjuNXsgAD+9CNdba0S05frYrcela1qwMlKORYn6YyHBFQ4aUWGiH3qevvoRyZdqcYbsS+SMzragAtbGQiEQx6bG7AVB/NxvF5HOJg0cN6zWJk1rm21KHyoDrHUcun4AeQeA94rZNnaaRfAZB+2vHF5ZXM2YAA=')">
+            <img src="assets/gallery/iii-02-last-bus-800.webp" srcset="assets/gallery/iii-02-last-bus-800.webp 800w, assets/gallery/iii-02-last-bus-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="夜行巴士的车窗旁，城市灯流与空座位。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">III · 02</span>
+            <span class="cap-title">末班巴士</span>
+            <span class="cap-line">车窗把城市的灯流拉成一条长线。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-b">
+        <a class="plate-link" href="assets/gallery/iii-03-vending-1920.webp" data-work="iii-03" data-cursor="view" aria-label="查看 VENDING 贩卖机">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBACdASogABIAPt1kp02opaOiMBgIARAbiUAUtYZSZp6NyHnFYf/4JC1RhAbpAAD+8PwtQGAxe19CIYSy+yA2yl1kX6KGTchY19S/jJnni8qignPth8TcFORclGKKgoyHwpkU0VylpsXTtD0Q9wCDZGStBS5urPevn1ilsWtPPNFSVIm3KvA+FzFihTWJAAA=')">
+            <img src="assets/gallery/iii-03-vending-800.webp" srcset="assets/gallery/iii-03-vending-800.webp 800w, assets/gallery/iii-03-vending-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="深夜自动贩卖机的暖光，飞蛾绕着灯管。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">III · 03</span>
+            <span class="cap-title">贩卖机</span>
+            <span class="cap-line">深夜的贩卖机亮着，飞蛾比行人更早到。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-e">
+        <a class="plate-link" href="assets/gallery/iii-04-rooftop-1920.webp" data-work="iii-04" data-cursor="view" aria-label="查看 ROOFTOP 天台">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBACdASogABIAPt1iqU+opSOiKAqpEBuJQBadAiGy3eGwPOMWvBvj8G2K1xTmAAD+4yyWzhCI3nNqhl/HLoWx82Zmv1y4zi/FjUaAsM9PKbhgexBMgBrXv1IKjM3MyQ9Mkvm6krSyVV+mLnynCXSxQrJ/TvGBnIkgse0yapsGJcnCa2xAeo994qWuDa7r3UhuCgd9d/kgYpA/aitC5CA6AAA=')">
+            <img src="assets/gallery/iii-04-rooftop-800.webp" srcset="assets/gallery/iii-04-rooftop-800.webp 800w, assets/gallery/iii-04-rooftop-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1080" alt="黄昏天台，城市亮灯，汽水罐与晾衣绳。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">III · 04</span>
+            <span class="cap-title">天台</span>
+            <span class="cap-line">黄昏把天台染成紫色，汽水还没有喝完。</span>
+          </span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="series-iv" data-chapter="IV" data-cn="水彩日常">
+    <header class="chapter-head reveal">
+      <h2>
+        <span class="h-en">WATERCOLOR</span>
+        <span class="h-cn">水彩日常</span>
+      </h2>
+      <p class="chapter-note">纸纹、淡彩，和安静得能听见的日常。四帧。</p>
+    </header>
+    <div class="plates">
+      <figure class="plate plate-lead">
+        <a class="plate-link" href="assets/gallery/iv-01-paper-light-1920.webp" data-work="iv-01" data-cursor="view" aria-label="查看 PAPER LIGHT 纸光">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACwBQCdASogABIAPt1gqE4opaOiMBgIARAbiUATplBlpqfwAu66nk9qs46LavANKZMu1y53OQAA9l2Ud4R2pRS92XWFVqaAi8ZN6IEjXdw+YrumzxfVsfnUCHDPft4TjjYQfTwd8ERDgnsDV5+U8jRO4Q1LRZf6L5PAEPq6e/mEzXOc49+yV1LZP5TbRg2rssT3ujtzN1h9DIFwNBExZh6f+PLcoYp945pBx6yIboQGgXSWTRkS7c3TzAA=')">
+            <img src="assets/gallery/iv-01-paper-light-800.webp" srcset="assets/gallery/iv-01-paper-light-800.webp 800w, assets/gallery/iv-01-paper-light-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1072" alt="水彩画风中，少女在窗边读信，窗帘与纸面泛着淡彩。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">IV · 01</span>
+            <span class="cap-title">纸光</span>
+            <span class="cap-line">信纸比窗外的光更薄。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-a">
+        <a class="plate-link" href="assets/gallery/iv-02-herbarium-1920.webp" data-work="iv-02" data-cursor="view" aria-label="查看 HERBARIUM 植物志">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAABQBQCdASogABIAPt1kp02opiOiMBgIARAbiWMAnTMYTju2fEpUYYXJDFbPpy+yA2FBnwAA/QEiW+T9r6UsbGBe0KAORjVvZTDVp7/QqY5+WRjCLTi2UHPZh1lZrAeigiWHJUsrmWdOAEoeJoFtKbKndpqqDuX8yHQXUeYWnWoJX861qfX+P3kfwkIH5GQu4/jfbLxVXWssrUxFRr2DJs0qfYcayauYwMnQ9rxarezqdyEb/PGbmVgln8jAHI5oi3yys8d3l6FE4e0ChNuzGYGn3Oa9AAAA')">
+            <img src="assets/gallery/iv-02-herbarium-800.webp" srcset="assets/gallery/iv-02-herbarium-800.webp 800w, assets/gallery/iv-02-herbarium-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1072" alt="木桌上压花入册，晨光落在纸纹上。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">IV · 02</span>
+            <span class="cap-title">植物志</span>
+            <span class="cap-line">把春天压进纸里，晨光替它翻页。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-b">
+        <a class="plate-link" href="assets/gallery/iv-03-laundry-1920.webp" data-work="iv-03" data-cursor="view" aria-label="查看 LAUNDRY 晾衣">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBACdASogABIAPt1apUyopSOiMAgBEBuJQBOma+hmKw3SmUHTJBhB/gXOB4AA/e8KU2xKwO4cixpHei2+AlvSZFBToiNkuRHAk6PTCVsTDx6WRKKHoFoJABJHnwLrma+e/MuqR8XE7oQoQwhUPl+owuOuajPbC3v/2qPndhjRLPfmXz0UQyI/peh3Mv6Otxa/mb8KWUKjLH6WAAA=')">
+            <img src="assets/gallery/iv-03-laundry-800.webp" srcset="assets/gallery/iv-03-laundry-800.webp 800w, assets/gallery/iv-03-laundry-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1072" alt="天台晾着白床单，风与淡蓝天空。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">IV · 03</span>
+            <span class="cap-title">晾衣</span>
+            <span class="cap-line">白床单被风撑起来，像一面没有字的帆。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-e">
+        <a class="plate-link" href="assets/gallery/iv-04-tearoom-1920.webp" data-work="iv-04" data-cursor="view" aria-label="查看 TEAROOM 茶室">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAQBQCdASogABIAPt1ep0yopSOiMAgBEBuJYwBXVgdFfmgyRuh8TbzvbP3OYj+wHmWAAPlF5M50GuWz0OI1Cup2/q1wn34SI7kGaayJJ3p2LMqV7Be3jtdq3T60a9+tEImcwyKTsHzRTlVPlVyLbzRpVOKOkOHyJhqyOMwfQLADeKKbAPouQY8dkMwgrXZRGH2dpgf+yQ6G21Z5Vfx9Z8hTMBt0AjRj0irr0cG2ob1xQwF6c04R4a2rPKx4rqtJb4FvM3ij5w6AvjU2CdlgAA==')">
+            <img src="assets/gallery/iv-04-tearoom-800.webp" srcset="assets/gallery/iv-04-tearoom-800.webp 800w, assets/gallery/iv-04-tearoom-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1072" alt="阳光花房里倒茶，猫睡在窗台。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">IV · 04</span>
+            <span class="cap-title">茶室</span>
+            <span class="cap-line">花房里的茶还热着，猫在窗台睡着了。</span>
+          </span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="series-v" data-chapter="V" data-cn="水墨">
+    <header class="chapter-head reveal">
+      <h2>
+        <span class="h-en">INK WASH</span>
+        <span class="h-cn">水墨</span>
+      </h2>
+      <p class="chapter-note">山、松、鹤。墨色之外，留白也是画。三帧。</p>
+    </header>
+    <div class="plates">
+      <figure class="plate plate-lead">
+        <a class="plate-link" href="assets/gallery/v-01-ridge-1920.webp" data-work="v-01" data-cursor="view" aria-label="查看 RIDGE 山脊">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABwBQCdASogABIAPt1kqU+opaOiKAqpEBuJaQAAI0X+6bjP2d7aVS/vh/MN8Pa8GFDavRBAAP7rfzOrQpwJhxb396Zvtgw4QaZSSb4t2oOMu7358JhT7fcZGRgBRetOqKO7jWDu16VJHN0ox8Hf2ERBFP7ge1JJhW3v2LiLdBMqhqpPYRv4+o6zkZW4a7Ab6+fibDb1Q6QsArz4gEFnJv7WbKwftUcwApgo8O7DR9fn9s587/PYWmCw0Xb2WcJm5+gazJt+X0A4IvUCXyToRxaUAAA=')">
+            <img src="assets/gallery/v-01-ridge-800.webp" srcset="assets/gallery/v-01-ridge-800.webp 800w, assets/gallery/v-01-ridge-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1080" alt="水墨山脊，雾中一个持剑的孤影，画面一角有朱红印章。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">V · 01</span>
+            <span class="cap-title">山脊</span>
+            <span class="cap-line">山在雾里，人在山外。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-a">
+        <a class="plate-link" href="assets/gallery/v-02-pine-wind-1920.webp" data-work="v-02" data-cursor="view" aria-label="查看 PINE WIND 松风">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABwBQCdASogABIAPt1kqU+opaOiKAqpEBuJaQAD5yB/NA4UFbVrK5/imXF8sqktRTt2h2QAAP7n7heR1mueH/lC+HrboTkwQLCzweMJay+UJDECCfM3Ihnc+DvSiXUEY/pmyCAn4dpkrDUn85jSKjbVaEJBf0/Y068oJU7nGcCtCxy9zmybbablxzG6T3vs9WHObYYJlUlsn8XN6xi/X8X2wWDpn/9LOXm1DWrJx9dI4uznLC+PA9T/7M0oQAAA')">
+            <img src="assets/gallery/v-02-pine-wind-800.webp" srcset="assets/gallery/v-02-pine-wind-800.webp 800w, assets/gallery/v-02-pine-wind-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="水墨崖边，松树下读书的文人，风与留白。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">V · 02</span>
+            <span class="cap-title">松风</span>
+            <span class="cap-line">松风翻过崖壁，书页停在一行空白。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-b">
+        <a class="plate-link" href="assets/gallery/v-03-crane-1920.webp" data-work="v-03" data-cursor="view" aria-label="查看 CRANE 鹤">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABwBQCdASogABIAPt1iqk+opSOiKAqpEBuJaQAD5XDFuxMchzwloCFgDVG0TOUA7nRVMAUAAP64RKbL9z9Kl7hZm3VNRfry7BI3Y83RNO80WYFw1Vz3WvnuMHhHHuj3AniIp3IoWub1r1n1QJuYoPju/pBpq+wk/NQLsTDNr8Mv2iumzSoeRXTonfSpBr/zv08UPjSIZk00QzwD9SI1HqMD3oOTYOiSp22OIiLPwOrKkzAJbgwuvAVfBhvaOkfudCR5lqWoQAA=')">
+            <img src="assets/gallery/v-03-crane-800.webp" srcset="assets/gallery/v-03-crane-800.webp 800w, assets/gallery/v-03-crane-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="水墨雾泽中白鹤起飞，墨点与朱印。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">V · 03</span>
+            <span class="cap-title">鹤</span>
+            <span class="cap-line">白鹤从雾里起飞，墨点落回水面。</span>
+          </span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="series-vi" data-chapter="VI" data-cn="复古塔罗">
+    <header class="chapter-head reveal">
+      <h2>
+        <span class="h-en">VINTAGE TAROT</span>
+        <span class="h-cn">复古塔罗</span>
+      </h2>
+      <p class="chapter-note">月亮、太阳与星星，被绣进一圈金线。三帧。</p>
+    </header>
+    <div class="plates">
+      <figure class="plate plate-lead">
+        <a class="plate-link" href="assets/gallery/vi-01-moon-arcana-1920.webp" data-work="vi-01" data-cursor="view" aria-label="查看 MOON ARCANA 月秘仪">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASogABIAPt1cpkyopSOiMAgBEBuJYwCw7CH5EbmKa8UG6LCNDxg+bfNAAP7H3fuFl1+JbEbEgm19V+yMCFHgxMSdqTazbZWvcIxhFgAbJhMQltQfQjmnBqoBqKKI3sJM+coWkS7yumLpqzjq68HdrhgDpzL3FvZSpSWZc5xEFbsSqu38VOD6cPib1yVAyEaoC0gAAA==')">
+            <img src="assets/gallery/vi-01-moon-arcana-800.webp" srcset="assets/gallery/vi-01-moon-arcana-800.webp 800w, assets/gallery/vi-01-moon-arcana-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1080" alt="新艺术风格的月神塔罗，月神立在金色光环与花纹边框之间。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">VI · 01</span>
+            <span class="cap-title">月秘仪</span>
+            <span class="cap-line">月亮被绣进一圈金线。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-a">
+        <a class="plate-link" href="assets/gallery/vi-02-sun-arcana-1920.webp" data-work="vi-02" data-cursor="view" aria-label="查看 SUN ARCANA 日秘仪">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwBACdASogABIAPt1cp0yopSOiMAgBEBuJYwCdACH5FDVP+HK/Czi317E/QlvcAP7IGi1gLic7tfrzvGZO6XEmZ929kECWHq9qPC64ISh1NhIa5wkr3dSBdOgwnlUOhapnbKv3QQhGK7VFD+ALLsJ2n/lRQVjzJkXhIXkn5d37XyTkm1wwM2RMcbwP7HgA')">
+            <img src="assets/gallery/vi-02-sun-arcana-800.webp" srcset="assets/gallery/vi-02-sun-arcana-800.webp 800w, assets/gallery/vi-02-sun-arcana-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="新艺术风格的日神塔罗，日神、向日葵与金色光轮。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">VI · 02</span>
+            <span class="cap-title">日秘仪</span>
+            <span class="cap-line">太阳把花纹烧成金色。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-b">
+        <a class="plate-link" href="assets/gallery/vi-03-star-arcana-1920.webp" data-work="vi-03" data-cursor="view" aria-label="查看 STAR ARCANA 星秘仪">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwBACdASogABIAPt1epkyopSOiMAgBEBuJQBZ0H+BguDNB523ekZ0A3ODnyD2NlwAA/sfd/lqo9ei0R+fFqwt5vRaW7FBw+vNW/RwZ2XedH/i43Tg++anxR7km0wxMyrOuJmx3pww3q5UbyUNUjwmpJvnKMi8eZxKb8YS5GMi0P9pkOpOy63ao+PEL7Qn7QAA=')">
+            <img src="assets/gallery/vi-03-star-arcana-800.webp" srcset="assets/gallery/vi-03-star-arcana-800.webp 800w, assets/gallery/vi-03-star-arcana-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="新艺术风格的星神秘仪，双壶倒水与八角星。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">VI · 03</span>
+            <span class="cap-title">星秘仪</span>
+            <span class="cap-line">星星从两只壶里倒出来。</span>
+          </span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="series-vii" data-chapter="VII" data-cn="霓虹赛博">
+    <header class="chapter-head reveal">
+      <h2>
+        <span class="h-en">NEON CYBERPUNK</span>
+        <span class="h-cn">霓虹赛博</span>
+      </h2>
+      <p class="chapter-note">雨把整座城市洗成霓虹。三帧。</p>
+    </header>
+    <div class="plates">
+      <figure class="plate plate-lead">
+        <a class="plate-link" href="assets/gallery/vii-01-neon-courier-1920.webp" data-work="vii-01" data-cursor="view" aria-label="查看 NEON COURIER 霓虹信使">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAABwBgCdASogABIAPt1ep0yopSOiMAgBEBuJZABWe8ATP/n6O6X/1UbSVDhouq1x3f/c1kfjfsZpq8tkB/AA/uyYLBnNyZiYJGefr7vyr2yeSCW27tLssTMoZHviLk4wRrsLmKhwJqI4Hx0UhxYHc+3A/fnX9lO+mwEN5RbpYg8pUQPVvn77RGrni5nfF1HRzxIvp+8Y/J/7rnZjSLM1yQxvK1NxgVJfG3bYw4FGG45pTG1R6SHuN2346Mhrj0jD3hiAJ5KVQt3Ew3jK1zfiJJPX+32m8sO9pVfeQZUxpw7l4kjqr4FZPDz/DAdgAA==')">
+            <img src="assets/gallery/vii-01-neon-courier-800.webp" srcset="assets/gallery/vii-01-neon-courier-800.webp 800w, assets/gallery/vii-01-neon-courier-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1072" alt="雨夜霓虹巷，背着包的信使在积水倒影中奔跑。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">VII · 01</span>
+            <span class="cap-title">霓虹信使</span>
+            <span class="cap-line">雨把整条街洗成霓虹。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-a">
+        <a class="plate-link" href="assets/gallery/vii-02-noodle-stand-1920.webp" data-work="vii-02" data-cursor="view" aria-label="查看 NOODLE STAND 面摊">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADwBACdASogABIAPt1mq1EopSOiqAgBEBuJYgCxDTuHtTrdF8hHx9d50bDFM+GiNPAA/vvevS7CINbaiXjd3rRDx4vPVu8kXG6WbMVBa0H/J2eEGPxv1Y/t/AdRQ6owI3mhnqqwaYOWEdMJHloa3roNNOYb4zno6wXbLBilI5b1ZttpFag4WhYweQUsI7o0HEpDBQERS4H9OEcp+/4mQzbcEDW5MpA6V4W3doQYG+vrSe87zH7DAEpDL+zEAAAA')">
+            <img src="assets/gallery/vii-02-noodle-stand-800.webp" srcset="assets/gallery/vii-02-noodle-stand-800.webp 800w, assets/gallery/vii-02-noodle-stand-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1072" alt="高架桥下的面摊，蒸汽与霓虹倒影。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">VII · 02</span>
+            <span class="cap-title">面摊</span>
+            <span class="cap-line">高架桥下，蒸汽和霓虹一起升起来。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-b">
+        <a class="plate-link" href="assets/gallery/vii-03-signal-1920.webp" data-work="vii-03" data-cursor="view" aria-label="查看 SIGNAL 信号">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAABwBQCdASogABIAPt1ep0yopSOiMAgBEBuJQBOgA8NKW71OnLgOYa66E+AKok1IGAoDLY6AAP7r/40bPqx3d4pdIjTBJa/7BkNHGwuytJ4YMdKIU3UA3rm6IMpeODWYXpVkhNk70k8ijlFRfAFIVh83RxF3UM9N5x2HJE5ZEso7EwlGvwmrbsoUHE4y0CpEcgmT50kyL5S13i1tPAxikzgtuIT32YYW4yLIDTg+dkIYGVLkZ5jUqXKxGIqMf+bAnoX++i3kWVcLyRxaZfBWtq1zXFwAAA==')">
+            <img src="assets/gallery/vii-03-signal-800.webp" srcset="assets/gallery/vii-03-signal-800.webp 800w, assets/gallery/vii-03-signal-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1072" alt="雨夜天台，少女调试天线，全息屏与城市灯火。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">VII · 03</span>
+            <span class="cap-title">信号</span>
+            <span class="cap-line">天台上的天线，收到一场不会停的雨。</span>
+          </span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="chapter" id="series-viii" data-chapter="VIII" data-cn="梦核">
+    <header class="chapter-head reveal">
+      <h2>
+        <span class="h-en">DREAMCORE</span>
+        <span class="h-cn">梦核</span>
+      </h2>
+      <p class="chapter-note">失重、粉海、云上的房间。梦还没有醒。三帧。</p>
+    </header>
+    <div class="plates">
+      <figure class="plate plate-lead">
+        <a class="plate-link" href="assets/gallery/viii-01-pink-ocean-1920.webp" data-work="viii-01" data-cursor="view" aria-label="查看 PINK OCEAN 粉海">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwBACdASogABIAPt1kp02opiOiMBgIARAbiWMAgnAJrBc9/2jYNlX2R/U7hK/x7GQA/YTJPDvcZ3uU63u7pLjAKn1Y0lVWfG4Jpl1esjloLiSY/kY87lom1qIoM2XTMLjKNvo7jInc2qhksBAWXZxMBOK9uEnNcnjhOKA+DLF/8zuODdR86YyHiz9FTOW0JdwSHuf6Qrtw24ffcCgAAA==')">
+            <img src="assets/gallery/viii-01-pink-ocean-800.webp" srcset="assets/gallery/viii-01-pink-ocean-800.webp 800w, assets/gallery/viii-01-pink-ocean-1920.webp 1920w" sizes="(max-width: 900px) 100vw, (max-width: 1200px) 82vw, 1150px" width="1920" height="1080" alt="粉色海面上漂浮着一间卧室，床与窗帘在失重中微微扬起。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">VIII · 01</span>
+            <span class="cap-title">粉海</span>
+            <span class="cap-line">房间漂在粉色的海上，梦还没醒。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-a">
+        <a class="plate-link" href="assets/gallery/viii-02-cloud-room-1920.webp" data-work="viii-02" data-cursor="view" aria-label="查看 CLOUD ROOM 云室">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASogABIAPt1iq08opaQiKAqpEBuJYwDCs2QBJNlailYBb+pkpV8dRCyxiHnNZgwgAAD7kQ4wt2G7RKLRbQD9tvwQycA5dysZQwmIuRIDBXZb2Koa5drJIuSI0O+5xeu9ZJOW8w7yCd1DFonm4Qv7JjOCBuKB4hwGhHLWOXHeJatvohcbJ1xLO8bKfBzc6TniKVFS8kUWDfZPc7YYEJlAAA==')">
+            <img src="assets/gallery/viii-02-cloud-room-800.webp" srcset="assets/gallery/viii-02-cloud-room-800.webp 800w, assets/gallery/viii-02-cloud-room-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="云海上漂浮的白色卧室，晨光从窗口照进来。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">VIII · 02</span>
+            <span class="cap-title">云室</span>
+            <span class="cap-line">云从窗口漫进来，床浮在晨光里。</span>
+          </span>
+        </a>
+      </figure>
+      <figure class="plate plate-b">
+        <a class="plate-link" href="assets/gallery/viii-03-whale-sky-1920.webp" data-work="viii-03" data-cursor="view" aria-label="查看 WHALE SKY 鲸空">
+          <span class="media" style="background-image:url('data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABQBQCdASogABIAPt1kqk+opaOiKAqpEBuJQBdgZYBM6DxcqGwvYsCKZdiT498nZwH5qAAA/FRpD0st2kLDpxaTWbufa1l8fGP3BBWq+pdvYX3/z0TzrFieJSycBSoKrx0CJtT0e0uzDXc5473WnPGjG1bHSPumhlr++kNSJBg3eex3T/2xs6ujwThLWQpagUtQIqIrvfP7/75gPwmq35a1eqNik6JkbiJ1loNlloEqtWYjqQ3DpylgAAA=')">
+            <img src="assets/gallery/viii-03-whale-sky-800.webp" srcset="assets/gallery/viii-03-whale-sky-800.webp 800w, assets/gallery/viii-03-whale-sky-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 46vw" width="1920" height="1080" alt="半透明的巨鲸游过黄昏街道，屋顶上站着少女。" loading="lazy" decoding="async">
+          </span>
+          <span class="plate-cap">
+            <span class="cap-index">VIII · 03</span>
+            <span class="cap-title">鲸空</span>
+            <span class="cap-line">巨鲸游过黄昏，屋顶上的人没有回头。</span>
+          </span>
+        </a>
+      </figure>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer" id="colophon" data-chapter="终" data-cn="AFTERIMAGE">
+  <div class="footer-inner">
+    <div class="footer-mark">AFTERIMAGE<span>残像</span></div>
+    <div class="footer-meta">
+      <p>三十二帧，2026。</p>
+      <p class="credit">画面由 Krea 2 生成。</p>
+      <p>© 2026 ztm-njau</p>
+      <a class="top-link" href="#top">回到顶部</a>
+    </div>
+  </div>
+</footer>
+
+<div class="reel" id="reel" aria-hidden="true">
+  <b id="reelNum">序</b>
+  <span class="name" id="reelName">AFTERIMAGE</span>
+  <span class="bar"><i id="reelFill"></i></span>
+</div>
+
+<button class="index-btn" id="indexBtn" type="button" aria-haspopup="dialog" aria-controls="indexSheet" aria-label="打开索引">
+  <span class="index-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+  <span>索引</span>
+</button>
+
+<div class="sheet" id="indexSheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet-inner">
+    <header class="sheet-head">
+      <h2 id="sheetTitle">索引<span>三十二帧</span></h2>
+      <button class="sheet-close" id="sheetClose" type="button">关闭</button>
+    </header>
+    <div class="sheet-grid">
+            <a class="sheet-item" href="assets/gallery/i-01-glasswing-1920.webp" data-work="i-01" style="--i:0" aria-label="查看 GLASSWING 璃翼">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRuYAAABXRUJQVlA4INoAAACQBQCdASogABIAPt1kqk+opaOiKAqpEBuJaQDN/YxZPbngEFgFiCH46vhO6GUbcqN3H9Sh0AD++RhwxSDB+ctHoZDPbba+Wz2fd7HXv6uDnQOvbF4TLowNMVWNjK2kwvnmUZhKW6OG65FscsT032MzVFuk/eIJY5zree0h6+MY1UikZKAsDpuZfs11c7sXLUl0PiYtj0yuapmav4OY/XU17H31Q4Mv/Dokh47uKyXje30frNsxaSftIA5gzr2CfbCd0RnKLG40ljCkSVIJw1P+1rVEIzKPmAAAAA==')"><img src="assets/gallery/i-01-glasswing-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">I · 01</span><span class="t">璃翼</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/i-02-gilded-1920.webp" data-work="i-02" style="--i:1" aria-label="查看 GILDED 鎏金">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAABwBQCdASogABIAPt1ep0yopSOiMAgBEBuJYwCdAywBk2yeNf4YSHLkALeK7P/hvXrfZVkAAP7r8FIGlOnZwOUoHiJFcjOxmZNRX1WHG+fwSbdb9U1Gu2FnL+zyWNLyn3KBWOUygf7kRDuAp4AyzDdJLYYAxwKSdaSW4F5TCGHx2DNDFZ6iPo2niopTepaI9iF5ohvIFOgjNMQDoVWj8N22gyME1QTu5JCFOkXMhduzi1Ht7ZY33zn5bsA3YWhArVzid/gA')"><img src="assets/gallery/i-02-gilded-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">I · 02</span><span class="t">鎏金</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/i-03-liquid-light-1920.webp" data-work="i-03" style="--i:2" aria-label="查看 LIQUID LIGHT 液态光">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAACQBQCdASogABIAPt1iqU+opSOiKAqpEBuJYwC7AYvXUuxJjmkAiD7UaYFIGBWmKyutSX5kAAD+9zhz06HyI5i23yH6UcENMQUSB77D32v8T+hQCfl2wdRzrzrkCYfvVODMem6lEO1fE/QdgOFMMOt/tT03L/qTr8RAel2oEbqPqRS1on3mRoaCNexyPUBUJJ0OCRiE/wjmfbWZE+PbXGITkMsaZYMaE/uRRTXgefH44bcp1n3dpLOBUC4DvigAAAA=')"><img src="assets/gallery/i-03-liquid-light-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">I · 03</span><span class="t">液态光</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/i-04-petal-storm-1920.webp" data-work="i-04" style="--i:3" aria-label="查看 PETAL STORM 花岚">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRsgAAABXRUJQVlA4ILwAAADwBACdASogABIAPt1irE8opaSiKAqpEBuJZwDN/Yw7VnW1PTMKx9TN+oJkow0fQQAA/vCL0S5r2XY5ZJBiBi4QFoqcbeB1IlKj1YyfJK7G61Ovtz1z1gyt7puSRTgwv3xo2vVyBAC3UQWyll8801f1OeYbiu8hRGEIP4wGBS83kYYesen4lh9FKXiIpZGeljNzWdkObz8hFt8A52d2kwHb/yo5WeDQ+eqBom9IxKZZhf3xfCif8DI4L6TAAA==')"><img src="assets/gallery/i-04-petal-storm-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">I · 04</span><span class="t">花岚</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/i-05-aquarium-1920.webp" data-work="i-05" style="--i:4" aria-label="查看 AQUARIUM 水族箱">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRtAAAABXRUJQVlA4IMQAAACwBQCdASogABIAPt1ep0yopSOiMAgBEBuJQBYj7khd3Tq4O4WEBTy4bGEo9yO/b7tQhFAPMQAA/nFqfqMEvJnvXBmu/9/Jl5M5fWZdt0r0SpM8s/jzto66cSH5aOLpMFKR3uVwJS7oOHw6RrIsixr6RJmVOKVS7DVD4OLtUSAQC79o7eAEeD4zRUlAjGiSa1qP+263RkxViGBWEKkvuNjZmKw5RHicb0VWyGQErh7FNdq25IrQFMF+f/2AMg9nSXqb+oAA')"><img src="assets/gallery/i-05-aquarium-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">I · 05</span><span class="t">水族箱</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/i-06-mirror-garden-1920.webp" data-work="i-06" style="--i:5" aria-label="查看 MIRROR GARDEN 镜园">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABwBQCdASogABIAPt1aqU6opKOiMBgIARAbiWcAuDAOn57Bl074Ga7Fb3gSDcaSC+uxYDccAP4Vp68+gI7xqjyLFQFNMRusGEhCaRSo1UrRu1oGUsBydZtZ8cAJO1cV6ymqcZvaw47gDGdJou1WOpUDIgqwDlKx1bUKUSn0of/MPZ3RzLwULknHICZz0VKXx6TSxMYb+MHY5oQCvU+KG0D0rRgu5JW7thfi6BNy9tGqwzFjFt1jRzFL6NqHvAAA')"><img src="assets/gallery/i-06-mirror-garden-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">I · 06</span><span class="t">镜园</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/ii-01-margin-1920.webp" data-work="ii-01" style="--i:6" aria-label="查看 MARGIN 页边">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASogABIAPt1epkyopSOiMAgBEBuJZQC+SywBtJYvNSfyGigQSooSsk9wvyoamccs3AD+8MeHdxqcD1bXRPEFlFkrtYI7umCHb9S8LWar9lvpWaHGE+NcYc4mbtYNaqe973yCcC7V/ZkuQpzmGoa7ztPW1HVWtgqP0lXsA5kTpu3eOgAaKzOir7KQQlRiFmG3UOjtJJDJpWBJYf6ep5XeAA==')"><img src="assets/gallery/ii-01-margin-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">II · 01</span><span class="t">页边</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/ii-02-epistle-1920.webp" data-work="ii-02" style="--i:7" aria-label="查看 EPISTLE 书信">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAAAQBQCdASogABIAPt1grE8opSSiKAqpEBuJZQDE2DTDR46whvNhWQNCotTabgVfnyYAAP7nzr+/du+iRDpYNJ8xCeKXArDuy/rV4a0webXqgQ5bY+FUZibyh2ktuMbGmNq6CVzdc7VgP6Dp1wyxRLdo+Rh5SzzYryyxJhyQqVbKyYXdZM/DsIcXfUzwEcTnzWm7TqD6CuM/eSm2mMRP5om4nE/FqgHguUlXoyt4AAA=')"><img src="assets/gallery/ii-02-epistle-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">II · 02</span><span class="t">书信</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/ii-03-gilt-1920.webp" data-work="ii-03" style="--i:8" aria-label="查看 GILT 金页">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAABwBgCdASogABIAPt1apkyopSOiMAgBEBuJYwCsG1/igAugHXbNtb5dvq6zb/yQZxfhAknH9w7T4W66MoAA/tJUUAyIG0kGwhi6RXBwW13QG46aFkZSvY+FnNHSAF+dBknq4JvyKosmCUexxijUFcGzFOCstf7da3bW7nB4j48hPQTjrjNgfeT6PWuDo6a4VKiGrhRGWEUS4SXZera9qTMSWZTVZgQJyM7WOk7H5yOki8AdWXlr+ZEemnfWGNiWjNvU5L4XS3kQPa+IZZbUvl3LIcDH0MCpeNfCVgOeQfPkaw68h4AAAA==')"><img src="assets/gallery/ii-03-gilt-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">II · 03</span><span class="t">金页</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/ii-04-inkstone-1920.webp" data-work="ii-04" style="--i:9" aria-label="查看 INKSTONE 砚">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABQBQCdASogABIAPt1eqE6opSOiMBgIARAbiWUAyrQQNl1yeKn8r9xO7PGgjWEUl3py6ogA/uZn0NeobjFCDWhVQKvqSlsckW2XngoXu3+R+l6H0rIeIaeUZZz9/n00ePVukjZlrZaCHSgzqV8sj14LReuBE/8+vJXDeq0QEDaZyboRVfCJd8pPugoljQnRgkYAAA==')"><img src="assets/gallery/ii-04-inkstone-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">II · 04</span><span class="t">砚</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/ii-05-bookmark-1920.webp" data-work="ii-05" style="--i:10" aria-label="查看 BOOKMARK 书签">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRuwAAABXRUJQVlA4IOAAAACwBACdASogABIAPt1gqE4opaOiMBgIARAbiUAToAZDX7uDeApgwSsmsdaZvF4AAPwOAVpctvMxt33DoqWq+gyYMAYghJiHVos3rtlQlDh5yrpLHOdLJI99X0Yieoq/WdvPWs3l8B9ET7IykxgtrX/bhwgJX77HUr5TYQik+fEiVGSFZLGjlZbfmRjXOnwLyy4QhpDASEIZe6Cww65kV0GGHPB4Nq+b4GSpxvA0g6z1Reh39H0nnnaVgMewXPN9g9crXXuhNp/TesVwQe1cK4yne7Yoxl2R2/4LdGJ44vgwAA==')"><img src="assets/gallery/ii-05-bookmark-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">II · 05</span><span class="t">书签</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/ii-06-lantern-1920.webp" data-work="ii-06" style="--i:11" aria-label="查看 LANTERN 灯">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAAAQBQCdASogABIAPt1gp0yopaOiMAgBEBuJYwCsABivD6wksOQfzUp8LnYOBInNEZ4AAP7xbS3jXxNQHK74uicG60Qk5PiSxhoINO1zevDlB/a5DccnyZ/0NqacjR1BoTDKW0NI8gatQWlxtFGH4XOlcfCQ6WCqWwpZaZxhZVkPTBKEZ9FRZo9B/566LAs6YOPTThV9V5F06BN72W2YMFH2JwAAAA==')"><img src="assets/gallery/ii-06-lantern-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">II · 06</span><span class="t">灯</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/iii-01-last-train-1920.webp" data-work="iii-01" style="--i:12" aria-label="查看 LAST TRAIN 末班车">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABQBACdASogABIAPt1orFEopaQiqAgBEBuJQBibDboMfByJM77SeGXWIMLoAP71lIPhweQGPaSlabVsjZpITt1Z4axUFekJ8B/4EaUrUWV8PN3medDrE1N0gsY4a4JpCOlBbxyUObtj4YIoPDB1lXrzQku3BfmJ+ZUdFjWugNYTeIi3Zp8LxNzNyHgkoKvLl010md5eMEeAd8AAAAA=')"><img src="assets/gallery/iii-01-last-train-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">III · 01</span><span class="t">末班车</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/iii-02-last-bus-1920.webp" data-work="iii-02" style="--i:13" aria-label="查看 LAST BUS 末班巴士">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAAAwBQCdASogABIAPt1kp02opaOiMBgIARAbiUAWnQaNMUSzXe/yo5rbPcQv/EHjuNXsgAD+9CNdba0S05frYrcela1qwMlKORYn6YyHBFQ4aUWGiH3qevvoRyZdqcYbsS+SMzragAtbGQiEQx6bG7AVB/NxvF5HOJg0cN6zWJk1rm21KHyoDrHUcun4AeQeA94rZNnaaRfAZB+2vHF5ZXM2YAA=')"><img src="assets/gallery/iii-02-last-bus-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">III · 02</span><span class="t">末班巴士</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/iii-03-vending-1920.webp" data-work="iii-03" style="--i:14" aria-label="查看 VENDING 贩卖机">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADQBACdASogABIAPt1kp02opaOiMBgIARAbiUAUtYZSZp6NyHnFYf/4JC1RhAbpAAD+8PwtQGAxe19CIYSy+yA2yl1kX6KGTchY19S/jJnni8qignPth8TcFORclGKKgoyHwpkU0VylpsXTtD0Q9wCDZGStBS5urPevn1ilsWtPPNFSVIm3KvA+FzFihTWJAAA=')"><img src="assets/gallery/iii-03-vending-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">III · 03</span><span class="t">贩卖机</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/iii-04-rooftop-1920.webp" data-work="iii-04" style="--i:15" aria-label="查看 ROOFTOP 天台">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADQBACdASogABIAPt1iqU+opSOiKAqpEBuJQBadAiGy3eGwPOMWvBvj8G2K1xTmAAD+4yyWzhCI3nNqhl/HLoWx82Zmv1y4zi/FjUaAsM9PKbhgexBMgBrXv1IKjM3MyQ9Mkvm6krSyVV+mLnynCXSxQrJ/TvGBnIkgse0yapsGJcnCa2xAeo994qWuDa7r3UhuCgd9d/kgYpA/aitC5CA6AAA=')"><img src="assets/gallery/iii-04-rooftop-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">III · 04</span><span class="t">天台</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/iv-01-paper-light-1920.webp" data-work="iv-01" style="--i:16" aria-label="查看 PAPER LIGHT 纸光">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAACwBQCdASogABIAPt1gqE4opaOiMBgIARAbiUATplBlpqfwAu66nk9qs46LavANKZMu1y53OQAA9l2Ud4R2pRS92XWFVqaAi8ZN6IEjXdw+YrumzxfVsfnUCHDPft4TjjYQfTwd8ERDgnsDV5+U8jRO4Q1LRZf6L5PAEPq6e/mEzXOc49+yV1LZP5TbRg2rssT3ujtzN1h9DIFwNBExZh6f+PLcoYp945pBx6yIboQGgXSWTRkS7c3TzAA=')"><img src="assets/gallery/iv-01-paper-light-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">IV · 01</span><span class="t">纸光</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/iv-02-herbarium-1920.webp" data-work="iv-02" style="--i:17" aria-label="查看 HERBARIUM 植物志">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAABQBQCdASogABIAPt1kp02opiOiMBgIARAbiWMAnTMYTju2fEpUYYXJDFbPpy+yA2FBnwAA/QEiW+T9r6UsbGBe0KAORjVvZTDVp7/QqY5+WRjCLTi2UHPZh1lZrAeigiWHJUsrmWdOAEoeJoFtKbKndpqqDuX8yHQXUeYWnWoJX861qfX+P3kfwkIH5GQu4/jfbLxVXWssrUxFRr2DJs0qfYcayauYwMnQ9rxarezqdyEb/PGbmVgln8jAHI5oi3yys8d3l6FE4e0ChNuzGYGn3Oa9AAAA')"><img src="assets/gallery/iv-02-herbarium-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">IV · 02</span><span class="t">植物志</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/iv-03-laundry-1920.webp" data-work="iv-03" style="--i:18" aria-label="查看 LAUNDRY 晾衣">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACQBACdASogABIAPt1apUyopSOiMAgBEBuJQBOma+hmKw3SmUHTJBhB/gXOB4AA/e8KU2xKwO4cixpHei2+AlvSZFBToiNkuRHAk6PTCVsTDx6WRKKHoFoJABJHnwLrma+e/MuqR8XE7oQoQwhUPl+owuOuajPbC3v/2qPndhjRLPfmXz0UQyI/peh3Mv6Otxa/mb8KWUKjLH6WAAA=')"><img src="assets/gallery/iv-03-laundry-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">IV · 03</span><span class="t">晾衣</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/iv-04-tearoom-1920.webp" data-work="iv-04" style="--i:19" aria-label="查看 TEAROOM 茶室">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRtoAAABXRUJQVlA4IM4AAAAQBQCdASogABIAPt1ep0yopSOiMAgBEBuJYwBXVgdFfmgyRuh8TbzvbP3OYj+wHmWAAPlF5M50GuWz0OI1Cup2/q1wn34SI7kGaayJJ3p2LMqV7Be3jtdq3T60a9+tEImcwyKTsHzRTlVPlVyLbzRpVOKOkOHyJhqyOMwfQLADeKKbAPouQY8dkMwgrXZRGH2dpgf+yQ6G21Z5Vfx9Z8hTMBt0AjRj0irr0cG2ob1xQwF6c04R4a2rPKx4rqtJb4FvM3ij5w6AvjU2CdlgAA==')"><img src="assets/gallery/iv-04-tearoom-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">IV · 04</span><span class="t">茶室</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/v-01-ridge-1920.webp" data-work="v-01" style="--i:20" aria-label="查看 RIDGE 山脊">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABwBQCdASogABIAPt1kqU+opaOiKAqpEBuJaQAAI0X+6bjP2d7aVS/vh/MN8Pa8GFDavRBAAP7rfzOrQpwJhxb396Zvtgw4QaZSSb4t2oOMu7358JhT7fcZGRgBRetOqKO7jWDu16VJHN0ox8Hf2ERBFP7ge1JJhW3v2LiLdBMqhqpPYRv4+o6zkZW4a7Ab6+fibDb1Q6QsArz4gEFnJv7WbKwftUcwApgo8O7DR9fn9s587/PYWmCw0Xb2WcJm5+gazJt+X0A4IvUCXyToRxaUAAA=')"><img src="assets/gallery/v-01-ridge-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">V · 01</span><span class="t">山脊</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/v-02-pine-wind-1920.webp" data-work="v-02" style="--i:21" aria-label="查看 PINE WIND 松风">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABwBQCdASogABIAPt1kqU+opaOiKAqpEBuJaQAD5yB/NA4UFbVrK5/imXF8sqktRTt2h2QAAP7n7heR1mueH/lC+HrboTkwQLCzweMJay+UJDECCfM3Ihnc+DvSiXUEY/pmyCAn4dpkrDUn85jSKjbVaEJBf0/Y068oJU7nGcCtCxy9zmybbablxzG6T3vs9WHObYYJlUlsn8XN6xi/X8X2wWDpn/9LOXm1DWrJx9dI4uznLC+PA9T/7M0oQAAA')"><img src="assets/gallery/v-02-pine-wind-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">V · 02</span><span class="t">松风</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/v-03-crane-1920.webp" data-work="v-03" style="--i:22" aria-label="查看 CRANE 鹤">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRtIAAABXRUJQVlA4IMYAAABwBQCdASogABIAPt1iqk+opSOiKAqpEBuJaQAD5XDFuxMchzwloCFgDVG0TOUA7nRVMAUAAP64RKbL9z9Kl7hZm3VNRfry7BI3Y83RNO80WYFw1Vz3WvnuMHhHHuj3AniIp3IoWub1r1n1QJuYoPju/pBpq+wk/NQLsTDNr8Mv2iumzSoeRXTonfSpBr/zv08UPjSIZk00QzwD9SI1HqMD3oOTYOiSp22OIiLPwOrKkzAJbgwuvAVfBhvaOkfudCR5lqWoQAA=')"><img src="assets/gallery/v-03-crane-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">V · 03</span><span class="t">鹤</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/vi-01-moon-arcana-1920.webp" data-work="vi-01" style="--i:23" aria-label="查看 MOON ARCANA 月秘仪">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACwBACdASogABIAPt1cpkyopSOiMAgBEBuJYwCw7CH5EbmKa8UG6LCNDxg+bfNAAP7H3fuFl1+JbEbEgm19V+yMCFHgxMSdqTazbZWvcIxhFgAbJhMQltQfQjmnBqoBqKKI3sJM+coWkS7yumLpqzjq68HdrhgDpzL3FvZSpSWZc5xEFbsSqu38VOD6cPib1yVAyEaoC0gAAA==')"><img src="assets/gallery/vi-01-moon-arcana-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">VI · 01</span><span class="t">月秘仪</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/vi-02-sun-arcana-1920.webp" data-work="vi-02" style="--i:24" aria-label="查看 SUN ARCANA 日秘仪">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAACwBACdASogABIAPt1cp0yopSOiMAgBEBuJYwCdACH5FDVP+HK/Czi317E/QlvcAP7IGi1gLic7tfrzvGZO6XEmZ929kECWHq9qPC64ISh1NhIa5wkr3dSBdOgwnlUOhapnbKv3QQhGK7VFD+ALLsJ2n/lRQVjzJkXhIXkn5d37XyTkm1wwM2RMcbwP7HgA')"><img src="assets/gallery/vi-02-sun-arcana-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">VI · 02</span><span class="t">日秘仪</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/vi-03-star-arcana-1920.webp" data-work="vi-03" style="--i:25" aria-label="查看 STAR ARCANA 星秘仪">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAADwBACdASogABIAPt1epkyopSOiMAgBEBuJQBZ0H+BguDNB523ekZ0A3ODnyD2NlwAA/sfd/lqo9ei0R+fFqwt5vRaW7FBw+vNW/RwZ2XedH/i43Tg++anxR7km0wxMyrOuJmx3pww3q5UbyUNUjwmpJvnKMi8eZxKb8YS5GMi0P9pkOpOy63ao+PEL7Qn7QAA=')"><img src="assets/gallery/vi-03-star-arcana-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">VI · 03</span><span class="t">星秘仪</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/vii-01-neon-courier-1920.webp" data-work="vii-01" style="--i:26" aria-label="查看 NEON COURIER 霓虹信使">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAABwBgCdASogABIAPt1ep0yopSOiMAgBEBuJZABWe8ATP/n6O6X/1UbSVDhouq1x3f/c1kfjfsZpq8tkB/AA/uyYLBnNyZiYJGefr7vyr2yeSCW27tLssTMoZHviLk4wRrsLmKhwJqI4Hx0UhxYHc+3A/fnX9lO+mwEN5RbpYg8pUQPVvn77RGrni5nfF1HRzxIvp+8Y/J/7rnZjSLM1yQxvK1NxgVJfG3bYw4FGG45pTG1R6SHuN2346Mhrj0jD3hiAJ5KVQt3Ew3jK1zfiJJPX+32m8sO9pVfeQZUxpw7l4kjqr4FZPDz/DAdgAA==')"><img src="assets/gallery/vii-01-neon-courier-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">VII · 01</span><span class="t">霓虹信使</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/vii-02-noodle-stand-1920.webp" data-work="vii-02" style="--i:27" aria-label="查看 NOODLE STAND 面摊">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADwBACdASogABIAPt1mq1EopSOiqAgBEBuJYgCxDTuHtTrdF8hHx9d50bDFM+GiNPAA/vvevS7CINbaiXjd3rRDx4vPVu8kXG6WbMVBa0H/J2eEGPxv1Y/t/AdRQ6owI3mhnqqwaYOWEdMJHloa3roNNOYb4zno6wXbLBilI5b1ZttpFag4WhYweQUsI7o0HEpDBQERS4H9OEcp+/4mQzbcEDW5MpA6V4W3doQYG+vrSe87zH7DAEpDL+zEAAAA')"><img src="assets/gallery/vii-02-noodle-stand-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">VII · 02</span><span class="t">面摊</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/vii-03-signal-1920.webp" data-work="vii-03" style="--i:28" aria-label="查看 SIGNAL 信号">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAABwBQCdASogABIAPt1ep0yopSOiMAgBEBuJQBOgA8NKW71OnLgOYa66E+AKok1IGAoDLY6AAP7r/40bPqx3d4pdIjTBJa/7BkNHGwuytJ4YMdKIU3UA3rm6IMpeODWYXpVkhNk70k8ijlFRfAFIVh83RxF3UM9N5x2HJE5ZEso7EwlGvwmrbsoUHE4y0CpEcgmT50kyL5S13i1tPAxikzgtuIT32YYW4yLIDTg+dkIYGVLkZ5jUqXKxGIqMf+bAnoX++i3kWVcLyRxaZfBWtq1zXFwAAA==')"><img src="assets/gallery/vii-03-signal-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">VII · 03</span><span class="t">信号</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/viii-01-pink-ocean-1920.webp" data-work="viii-01" style="--i:29" aria-label="查看 PINK OCEAN 粉海">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwBACdASogABIAPt1kp02opiOiMBgIARAbiWMAgnAJrBc9/2jYNlX2R/U7hK/x7GQA/YTJPDvcZ3uU63u7pLjAKn1Y0lVWfG4Jpl1esjloLiSY/kY87lom1qIoM2XTMLjKNvo7jInc2qhksBAWXZxMBOK9uEnNcnjhOKA+DLF/8zuODdR86YyHiz9FTOW0JdwSHuf6Qrtw24ffcCgAAA==')"><img src="assets/gallery/viii-01-pink-ocean-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">VIII · 01</span><span class="t">粉海</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/viii-02-cloud-room-1920.webp" data-work="viii-02" style="--i:30" aria-label="查看 CLOUD ROOM 云室">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACQBQCdASogABIAPt1iq08opaQiKAqpEBuJYwDCs2QBJNlailYBb+pkpV8dRCyxiHnNZgwgAAD7kQ4wt2G7RKLRbQD9tvwQycA5dysZQwmIuRIDBXZb2Koa5drJIuSI0O+5xeu9ZJOW8w7yCd1DFonm4Qv7JjOCBuKB4hwGhHLWOXHeJatvohcbJ1xLO8bKfBzc6TniKVFS8kUWDfZPc7YYEJlAAA==')"><img src="assets/gallery/viii-02-cloud-room-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">VIII · 02</span><span class="t">云室</span></span>
+      </a>
+      <a class="sheet-item" href="assets/gallery/viii-03-whale-sky-1920.webp" data-work="viii-03" style="--i:31" aria-label="查看 WHALE SKY 鲸空">
+        <span class="sheet-img" style="background-image:url('data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAABQBQCdASogABIAPt1kqk+opaOiKAqpEBuJQBdgZYBM6DxcqGwvYsCKZdiT498nZwH5qAAA/FRpD0st2kLDpxaTWbufa1l8fGP3BBWq+pdvYX3/z0TzrFieJSycBSoKrx0CJtT0e0uzDXc5473WnPGjG1bHSPumhlr++kNSJBg3eex3T/2xs6ujwThLWQpagUtQIqIrvfP7/75gPwmq35a1eqNik6JkbiJ1loNlloEqtWYjqQ3DpylgAAA=')"><img src="assets/gallery/viii-03-whale-sky-800.webp" alt="" loading="lazy"></span>
+        <span class="sheet-cap"><span class="n">VIII · 03</span><span class="t">鲸空</span></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+  <div class="viewer-bg" id="viewerBg"></div>
+  <header class="viewer-top">
+    <span class="viewer-brand">AFTERIMAGE</span>
+    <span class="viewer-count" id="viewerCount" aria-live="polite">01 / 32</span>
+    <button class="viewer-close" id="viewerClose" type="button">关闭</button>
+  </header>
+  <div class="viewer-stage" id="viewerStage">
+    <img id="viewerImg" src="" alt="" decoding="async">
+  </div>
+  <div class="viewer-info">
+    <div class="viewer-title-row">
+      <h2 id="viewerTitle">GILDED</h2>
+      <span class="viewer-cn" id="viewerCn">鎏金</span>
+      <span class="viewer-series" id="viewerSeries">II · LUMINOUS</span>
+    </div>
+    <p class="viewer-desc" id="viewerDesc"></p>
+  </div>
+  <button class="viewer-nav prev" id="viewerPrev" type="button" aria-label="上一帧"></button>
+  <button class="viewer-nav next" id="viewerNext" type="button" aria-label="下一帧"></button>
+  <div class="filmstrip" id="filmstrip" aria-label="全部三十二帧">
+        <button class="film-item" type="button" data-work="i-01" aria-label="查看 GLASSWING 璃翼" aria-current="false"><img src="assets/gallery/i-01-glasswing-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="i-02" aria-label="查看 GILDED 鎏金" aria-current="false"><img src="assets/gallery/i-02-gilded-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="i-03" aria-label="查看 LIQUID LIGHT 液态光" aria-current="false"><img src="assets/gallery/i-03-liquid-light-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="i-04" aria-label="查看 PETAL STORM 花岚" aria-current="false"><img src="assets/gallery/i-04-petal-storm-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="i-05" aria-label="查看 AQUARIUM 水族箱" aria-current="false"><img src="assets/gallery/i-05-aquarium-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="i-06" aria-label="查看 MIRROR GARDEN 镜园" aria-current="false"><img src="assets/gallery/i-06-mirror-garden-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="ii-01" aria-label="查看 MARGIN 页边" aria-current="false"><img src="assets/gallery/ii-01-margin-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="ii-02" aria-label="查看 EPISTLE 书信" aria-current="false"><img src="assets/gallery/ii-02-epistle-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="ii-03" aria-label="查看 GILT 金页" aria-current="false"><img src="assets/gallery/ii-03-gilt-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="ii-04" aria-label="查看 INKSTONE 砚" aria-current="false"><img src="assets/gallery/ii-04-inkstone-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="ii-05" aria-label="查看 BOOKMARK 书签" aria-current="false"><img src="assets/gallery/ii-05-bookmark-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="ii-06" aria-label="查看 LANTERN 灯" aria-current="false"><img src="assets/gallery/ii-06-lantern-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="iii-01" aria-label="查看 LAST TRAIN 末班车" aria-current="false"><img src="assets/gallery/iii-01-last-train-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="iii-02" aria-label="查看 LAST BUS 末班巴士" aria-current="false"><img src="assets/gallery/iii-02-last-bus-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="iii-03" aria-label="查看 VENDING 贩卖机" aria-current="false"><img src="assets/gallery/iii-03-vending-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="iii-04" aria-label="查看 ROOFTOP 天台" aria-current="false"><img src="assets/gallery/iii-04-rooftop-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="iv-01" aria-label="查看 PAPER LIGHT 纸光" aria-current="false"><img src="assets/gallery/iv-01-paper-light-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="iv-02" aria-label="查看 HERBARIUM 植物志" aria-current="false"><img src="assets/gallery/iv-02-herbarium-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="iv-03" aria-label="查看 LAUNDRY 晾衣" aria-current="false"><img src="assets/gallery/iv-03-laundry-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="iv-04" aria-label="查看 TEAROOM 茶室" aria-current="false"><img src="assets/gallery/iv-04-tearoom-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="v-01" aria-label="查看 RIDGE 山脊" aria-current="false"><img src="assets/gallery/v-01-ridge-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="v-02" aria-label="查看 PINE WIND 松风" aria-current="false"><img src="assets/gallery/v-02-pine-wind-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="v-03" aria-label="查看 CRANE 鹤" aria-current="false"><img src="assets/gallery/v-03-crane-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="vi-01" aria-label="查看 MOON ARCANA 月秘仪" aria-current="false"><img src="assets/gallery/vi-01-moon-arcana-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="vi-02" aria-label="查看 SUN ARCANA 日秘仪" aria-current="false"><img src="assets/gallery/vi-02-sun-arcana-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="vi-03" aria-label="查看 STAR ARCANA 星秘仪" aria-current="false"><img src="assets/gallery/vi-03-star-arcana-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="vii-01" aria-label="查看 NEON COURIER 霓虹信使" aria-current="false"><img src="assets/gallery/vii-01-neon-courier-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="vii-02" aria-label="查看 NOODLE STAND 面摊" aria-current="false"><img src="assets/gallery/vii-02-noodle-stand-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="vii-03" aria-label="查看 SIGNAL 信号" aria-current="false"><img src="assets/gallery/vii-03-signal-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="viii-01" aria-label="查看 PINK OCEAN 粉海" aria-current="false"><img src="assets/gallery/viii-01-pink-ocean-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="viii-02" aria-label="查看 CLOUD ROOM 云室" aria-current="false"><img src="assets/gallery/viii-02-cloud-room-320.webp" alt="" loading="lazy"></button>
+    <button class="film-item" type="button" data-work="viii-03" aria-label="查看 WHALE SKY 鲸空" aria-current="false"><img src="assets/gallery/viii-03-whale-sky-320.webp" alt="" loading="lazy"></button>
+  </div>
+</div>
+
+<script type="application/json" id="worksData">[{"id":"i-01","title":"GLASSWING","cn":"璃翼","series":"I","seriesEn":"LUMINOUS","desc":"银发少女伸出手，玻璃蝶停在指尖。","alt":"银发少女在白色叶影与逆光中伸出手，一只玻璃质感的蝴蝶停在指尖。","full":"assets/gallery/i-01-glasswing-1920.webp","thumb":"assets/gallery/i-01-glasswing-800.webp","w":1920,"h":1080,"num":1},{"id":"i-02","title":"GILDED","cn":"鎏金","series":"I","seriesEn":"LUMINOUS","desc":"白鸽穿过金色的尘埃，镜框里没有镜子。","alt":"金发少女坐在鎏金镜框与白鸽之间，暖金色逆光穿过树叶。","full":"assets/gallery/i-02-gilded-1920.webp","thumb":"assets/gallery/i-02-gilded-800.webp","w":1920,"h":1080,"num":2},{"id":"i-03","title":"LIQUID LIGHT","cn":"液态光","series":"I","seriesEn":"LUMINOUS","desc":"水面把蓝叶折成第二片森林。","alt":"冰蓝发色的少女立在浅水与巨型蓝叶之间，水面泛着涟漪。","full":"assets/gallery/i-03-liquid-light-1920.webp","thumb":"assets/gallery/i-03-liquid-light-800.webp","w":1920,"h":1080,"num":3},{"id":"i-04","title":"PETAL STORM","cn":"花岚","series":"I","seriesEn":"LUMINOUS","desc":"白色花雨里，玻璃风铃替她响了一声。","alt":"白色花雨中回旋的银发少女，身旁悬着玻璃风铃。","full":"assets/gallery/i-04-petal-storm-1920.webp","thumb":"assets/gallery/i-04-petal-storm-800.webp","w":1920,"h":1080,"num":4},{"id":"i-05","title":"AQUARIUM","cn":"水族箱","series":"I","seriesEn":"LUMINOUS","desc":"鱼群从玻璃走廊里游过，她停在水的这一边。","alt":"玻璃水廊中漂浮的鱼群与冰蓝发色的少女。","full":"assets/gallery/i-05-aquarium-1920.webp","thumb":"assets/gallery/i-05-aquarium-800.webp","w":1920,"h":1080,"num":5},{"id":"i-06","title":"MIRROR GARDEN","cn":"镜园","series":"I","seriesEn":"LUMINOUS","desc":"白玫瑰温室里，古镜照见另一片星空。","alt":"白玫瑰温室中的古镜，镜面里映出另一片星空。","full":"assets/gallery/i-06-mirror-garden-1920.webp","thumb":"assets/gallery/i-06-mirror-garden-800.webp","w":1920,"h":1080,"num":6},{"id":"ii-01","title":"MARGIN","cn":"页边","series":"II","seriesEn":"THE READER","desc":"窗边的书翻到一半，猫替她守着剩下的页。","alt":"旧图书馆的窗边，黑发少女低头读书，银灰色猫卧在窗台上。","full":"assets/gallery/ii-01-margin-1920.webp","thumb":"assets/gallery/ii-01-margin-800.webp","w":1920,"h":1080,"num":1},{"id":"ii-02","title":"EPISTLE","cn":"书信","series":"II","seriesEn":"THE READER","desc":"紫阳花开到海边，信还没有写完。","alt":"海边紫阳花庭园里，少女坐在石阶上写信，白猫卧在膝边。","full":"assets/gallery/ii-02-epistle-1920.webp","thumb":"assets/gallery/ii-02-epistle-800.webp","w":1920,"h":1080,"num":2},{"id":"ii-03","title":"GILT","cn":"金页","series":"II","seriesEn":"THE READER","desc":"金叶把光筛碎，猫从缝隙里看她。","alt":"金叶逆光下，少女捧着旧书与琥珀小瓶，猫从叶隙间探出头。","full":"assets/gallery/ii-03-gilt-1920.webp","thumb":"assets/gallery/ii-03-gilt-800.webp","w":1920,"h":1080,"num":3},{"id":"ii-04","title":"INKSTONE","cn":"砚","series":"II","seriesEn":"THE READER","desc":"雨落在窗上，墨在水里慢慢化开。","alt":"雨窗下的书桌，少女研墨写字，猫睡在书堆上。","full":"assets/gallery/ii-04-inkstone-1920.webp","thumb":"assets/gallery/ii-04-inkstone-800.webp","w":1920,"h":1080,"num":4},{"id":"ii-05","title":"BOOKMARK","cn":"书签","series":"II","seriesEn":"THE READER","desc":"火车过站时，书页停在同一个地方。","alt":"旧火车包厢里，少女读书，猫蜷在藤篮中。","full":"assets/gallery/ii-05-bookmark-1920.webp","thumb":"assets/gallery/ii-05-bookmark-800.webp","w":1920,"h":1080,"num":5},{"id":"ii-06","title":"LANTERN","cn":"灯","series":"II","seriesEn":"THE READER","desc":"旧书店的纸灯亮到很晚，猫先睡着了。","alt":"夜晚旧书店的纸灯下，少女读书，猫卧在膝上。","full":"assets/gallery/ii-06-lantern-1920.webp","thumb":"assets/gallery/ii-06-lantern-800.webp","w":1920,"h":1080,"num":6},{"id":"iii-01","title":"LAST TRAIN","cn":"末班车","series":"III","seriesEn":"RETRO ANIME","desc":"末班车驶离之后，站台还留着紫色的回声。","alt":"九十年代动画风格的午夜站台，少女独自等车，紫青色灯光。","full":"assets/gallery/iii-01-last-train-1920.webp","thumb":"assets/gallery/iii-01-last-train-800.webp","w":1920,"h":1080,"num":1},{"id":"iii-02","title":"LAST BUS","cn":"末班巴士","series":"III","seriesEn":"RETRO ANIME","desc":"车窗把城市的灯流拉成一条长线。","alt":"夜行巴士的车窗旁，城市灯流与空座位。","full":"assets/gallery/iii-02-last-bus-1920.webp","thumb":"assets/gallery/iii-02-last-bus-800.webp","w":1920,"h":1080,"num":2},{"id":"iii-03","title":"VENDING","cn":"贩卖机","series":"III","seriesEn":"RETRO ANIME","desc":"深夜的贩卖机亮着，飞蛾比行人更早到。","alt":"深夜自动贩卖机的暖光，飞蛾绕着灯管。","full":"assets/gallery/iii-03-vending-1920.webp","thumb":"assets/gallery/iii-03-vending-800.webp","w":1920,"h":1080,"num":3},{"id":"iii-04","title":"ROOFTOP","cn":"天台","series":"III","seriesEn":"RETRO ANIME","desc":"黄昏把天台染成紫色，汽水还没有喝完。","alt":"黄昏天台，城市亮灯，汽水罐与晾衣绳。","full":"assets/gallery/iii-04-rooftop-1920.webp","thumb":"assets/gallery/iii-04-rooftop-800.webp","w":1920,"h":1080,"num":4},{"id":"iv-01","title":"PAPER LIGHT","cn":"纸光","series":"IV","seriesEn":"WATERCOLOR","desc":"信纸比窗外的光更薄。","alt":"水彩画风中，少女在窗边读信，窗帘与纸面泛着淡彩。","full":"assets/gallery/iv-01-paper-light-1920.webp","thumb":"assets/gallery/iv-01-paper-light-800.webp","w":1920,"h":1072,"num":1},{"id":"iv-02","title":"HERBARIUM","cn":"植物志","series":"IV","seriesEn":"WATERCOLOR","desc":"把春天压进纸里，晨光替它翻页。","alt":"木桌上压花入册，晨光落在纸纹上。","full":"assets/gallery/iv-02-herbarium-1920.webp","thumb":"assets/gallery/iv-02-herbarium-800.webp","w":1920,"h":1072,"num":2},{"id":"iv-03","title":"LAUNDRY","cn":"晾衣","series":"IV","seriesEn":"WATERCOLOR","desc":"白床单被风撑起来，像一面没有字的帆。","alt":"天台晾着白床单，风与淡蓝天空。","full":"assets/gallery/iv-03-laundry-1920.webp","thumb":"assets/gallery/iv-03-laundry-800.webp","w":1920,"h":1072,"num":3},{"id":"iv-04","title":"TEAROOM","cn":"茶室","series":"IV","seriesEn":"WATERCOLOR","desc":"花房里的茶还热着，猫在窗台睡着了。","alt":"阳光花房里倒茶，猫睡在窗台。","full":"assets/gallery/iv-04-tearoom-1920.webp","thumb":"assets/gallery/iv-04-tearoom-800.webp","w":1920,"h":1072,"num":4},{"id":"v-01","title":"RIDGE","cn":"山脊","series":"V","seriesEn":"INK WASH","desc":"山在雾里，人在山外。","alt":"水墨山脊，雾中一个持剑的孤影，画面一角有朱红印章。","full":"assets/gallery/v-01-ridge-1920.webp","thumb":"assets/gallery/v-01-ridge-800.webp","w":1920,"h":1080,"num":1},{"id":"v-02","title":"PINE WIND","cn":"松风","series":"V","seriesEn":"INK WASH","desc":"松风翻过崖壁，书页停在一行空白。","alt":"水墨崖边，松树下读书的文人，风与留白。","full":"assets/gallery/v-02-pine-wind-1920.webp","thumb":"assets/gallery/v-02-pine-wind-800.webp","w":1920,"h":1080,"num":2},{"id":"v-03","title":"CRANE","cn":"鹤","series":"V","seriesEn":"INK WASH","desc":"白鹤从雾里起飞，墨点落回水面。","alt":"水墨雾泽中白鹤起飞，墨点与朱印。","full":"assets/gallery/v-03-crane-1920.webp","thumb":"assets/gallery/v-03-crane-800.webp","w":1920,"h":1080,"num":3},{"id":"vi-01","title":"MOON ARCANA","cn":"月秘仪","series":"VI","seriesEn":"VINTAGE TAROT","desc":"月亮被绣进一圈金线。","alt":"新艺术风格的月神塔罗，月神立在金色光环与花纹边框之间。","full":"assets/gallery/vi-01-moon-arcana-1920.webp","thumb":"assets/gallery/vi-01-moon-arcana-800.webp","w":1920,"h":1080,"num":1},{"id":"vi-02","title":"SUN ARCANA","cn":"日秘仪","series":"VI","seriesEn":"VINTAGE TAROT","desc":"太阳把花纹烧成金色。","alt":"新艺术风格的日神塔罗，日神、向日葵与金色光轮。","full":"assets/gallery/vi-02-sun-arcana-1920.webp","thumb":"assets/gallery/vi-02-sun-arcana-800.webp","w":1920,"h":1080,"num":2},{"id":"vi-03","title":"STAR ARCANA","cn":"星秘仪","series":"VI","seriesEn":"VINTAGE TAROT","desc":"星星从两只壶里倒出来。","alt":"新艺术风格的星神秘仪，双壶倒水与八角星。","full":"assets/gallery/vi-03-star-arcana-1920.webp","thumb":"assets/gallery/vi-03-star-arcana-800.webp","w":1920,"h":1080,"num":3},{"id":"vii-01","title":"NEON COURIER","cn":"霓虹信使","series":"VII","seriesEn":"NEON CYBERPUNK","desc":"雨把整条街洗成霓虹。","alt":"雨夜霓虹巷，背着包的信使在积水倒影中奔跑。","full":"assets/gallery/vii-01-neon-courier-1920.webp","thumb":"assets/gallery/vii-01-neon-courier-800.webp","w":1920,"h":1072,"num":1},{"id":"vii-02","title":"NOODLE STAND","cn":"面摊","series":"VII","seriesEn":"NEON CYBERPUNK","desc":"高架桥下，蒸汽和霓虹一起升起来。","alt":"高架桥下的面摊，蒸汽与霓虹倒影。","full":"assets/gallery/vii-02-noodle-stand-1920.webp","thumb":"assets/gallery/vii-02-noodle-stand-800.webp","w":1920,"h":1072,"num":2},{"id":"vii-03","title":"SIGNAL","cn":"信号","series":"VII","seriesEn":"NEON CYBERPUNK","desc":"天台上的天线，收到一场不会停的雨。","alt":"雨夜天台，少女调试天线，全息屏与城市灯火。","full":"assets/gallery/vii-03-signal-1920.webp","thumb":"assets/gallery/vii-03-signal-800.webp","w":1920,"h":1072,"num":3},{"id":"viii-01","title":"PINK OCEAN","cn":"粉海","series":"VIII","seriesEn":"DREAMCORE","desc":"房间漂在粉色的海上，梦还没醒。","alt":"粉色海面上漂浮着一间卧室，床与窗帘在失重中微微扬起。","full":"assets/gallery/viii-01-pink-ocean-1920.webp","thumb":"assets/gallery/viii-01-pink-ocean-800.webp","w":1920,"h":1080,"num":1},{"id":"viii-02","title":"CLOUD ROOM","cn":"云室","series":"VIII","seriesEn":"DREAMCORE","desc":"云从窗口漫进来，床浮在晨光里。","alt":"云海上漂浮的白色卧室，晨光从窗口照进来。","full":"assets/gallery/viii-02-cloud-room-1920.webp","thumb":"assets/gallery/viii-02-cloud-room-800.webp","w":1920,"h":1080,"num":2},{"id":"viii-03","title":"WHALE SKY","cn":"鲸空","series":"VIII","seriesEn":"DREAMCORE","desc":"巨鲸游过黄昏，屋顶上的人没有回头。","alt":"半透明的巨鲸游过黄昏街道，屋顶上站着少女。","full":"assets/gallery/viii-03-whale-sky-1920.webp","thumb":"assets/gallery/viii-03-whale-sky-800.webp","w":1920,"h":1080,"num":3}]</script>
+<script>
+(() => {
+  "use strict";
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const works = JSON.parse($("#worksData").textContent);
+  const byId = new Map(works.map(w => [w.id, w]));
+  const indexOf = id => works.findIndex(w => w.id === id);
+
+  /* ---------- hero projection ---------- */
+  const heroSlides = $$(".hero-slide");
+  const heroBars = $$(".screen-bars button");
+  const heroScreen = $("#heroScreen");
+  const heroCaption = $("#heroCaption");
+  let heroIndex = 0;
+  let heroTimer = null;
+  let heroVisible = true;
+
+  function setHero(i) {
+    heroIndex = (i + heroSlides.length) % heroSlides.length;
+    heroSlides.forEach((img, n) => {
+      img.classList.toggle("is-active", n === heroIndex);
+    });
+    heroBars.forEach((b, n) => b.classList.toggle("is-active", n === heroIndex));
+    const w = byId.get(heroSlides[heroIndex].dataset.work);
+    if (w) {
+      heroCaption.textContent = `${w.series} · ${String(w.num).padStart(2, "0")} — ${w.title} ${w.cn}`;
+      heroScreen.href = w.full;
+      heroScreen.dataset.work = w.id;
+      heroScreen.setAttribute("aria-label", `查看 ${w.title} ${w.cn}`);
+    }
+  }
+  function startHero() {
+    stopHero();
+    if (reduceMotion || !heroVisible) return;
+    heroTimer = setInterval(() => {
+      if (!document.hidden) setHero(heroIndex + 1);
+    }, 7200);
+  }
+  function stopHero() { if (heroTimer) { clearInterval(heroTimer); heroTimer = null; } }
+  heroBars.forEach(b => b.addEventListener("click", () => {
+    setHero(Number(b.dataset.slide));
+    startHero();
+  }));
+  if (heroSlides.length) setHero(0);
+  if ("IntersectionObserver" in window && heroScreen) {
+    new IntersectionObserver(es => {
+      es.forEach(e => { heroVisible = e.isIntersecting; if (heroVisible) startHero(); else stopHero(); });
+    }, { threshold: .15 }).observe(heroScreen);
+  } else { startHero(); }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) startHero(); });
+
+  /* ---------- reveal / develop ---------- */
+  const revealTargets = $$(".reveal, .plate");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: .08 });
+    revealTargets.forEach(el => io.observe(el));
+  } else {
+    revealTargets.forEach(el => el.classList.add("in"));
+  }
+
+  /* ---------- raking light ---------- */
+  $$(".media").forEach(media => {
+    media.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const r = media.getBoundingClientRect();
+      media.style.setProperty("--mx", `${(e.clientX - r.left) / r.width * 100}%`);
+      media.style.setProperty("--my", `${(e.clientY - r.top) / r.height * 100}%`);
+    });
+  });
+
+  /* ---------- parallax ---------- */
+  const plates = $$(".plate");
+  let scrollQueued = false;
+  function parallax() {
+    if (reduceMotion || innerWidth < 900) return;
+    const vh = innerHeight;
+    plates.forEach(p => {
+      const r = p.getBoundingClientRect();
+      if (r.bottom < -120 || r.top > vh + 120) return;
+      const d = (r.top + r.height / 2 - vh / 2) / vh;
+      p.style.setProperty("--py", `${(d * -9).toFixed(2)}px`);
+    });
+  }
+
+  /* ---------- reel ---------- */
+  const reel = $("#reel"), reelNum = $("#reelNum"), reelName = $("#reelName"), reelFill = $("#reelFill");
+  const chapters = $$("[data-chapter]");
+  const footer = $("#colophon");
+  let reelOn = false;
+  function updateReel() {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+    reelFill.style.setProperty("--p", p.toFixed(4));
+    const line = innerHeight * .58;
+    let current = null;
+    chapters.forEach(s => { if (s.getBoundingClientRect().top < line) current = s; });
+    if (current) {
+      reelNum.textContent = current.dataset.chapter || "序";
+      reelName.textContent = current.dataset.cn || "AFTERIMAGE";
+    }
+    const on = scrollY > innerHeight * .62 && footer.getBoundingClientRect().top > innerHeight - 80;
+    if (on !== reelOn) { reelOn = on; reel.classList.toggle("is-on", on); }
+  }
+
+  function onScroll() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    requestAnimationFrame(() => { scrollQueued = false; parallax(); updateReel(); });
+  }
+  addEventListener("scroll", onScroll, { passive: true });
+  addEventListener("resize", onScroll);
+  onScroll();
+
+  /* ---------- cursor ---------- */
+  const cursor = $(".cursor");
+  const dot = $(".cursor-dot");
+  const ring = $(".cursor-ring");
+  if (cursor && matchMedia("(pointer:fine)").matches && !reduceMotion) {
+    document.documentElement.classList.add("has-cursor");
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
+    addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = `translate3d(${mx}px,${my}px,0) translate(-50%,-50%)`;
+      const view = e.target.closest("[data-cursor='view']");
+      const link = e.target.closest("a,button");
+      cursor.classList.toggle("is-view", !!view);
+      cursor.classList.toggle("is-link", !view && !!link);
+    }, { passive: true });
+    addEventListener("pointerdown", () => cursor.classList.add("is-down"));
+    addEventListener("pointerup", () => cursor.classList.remove("is-down"));
+    document.addEventListener("mouseleave", () => { cursor.style.opacity = "0"; });
+    document.addEventListener("mouseenter", () => { cursor.style.opacity = ""; });
+    (function loop() {
+      rx += (mx - rx) * .16;
+      ry += (my - ry) * .16;
+      ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  /* ---------- dialogs ---------- */
+  let lastFocus = null;
+  let sheetOpen = false;
+  let viewerOpen = false;
+  let current = -1;
+  let switching = false;
+
+  const sheet = $("#indexSheet"), sheetClose = $("#sheetClose"), indexBtn = $("#indexBtn");
+  const viewer = $("#viewer"), viewerImg = $("#viewerImg"), viewerStage = $("#viewerStage");
+  const viewerTitle = $("#viewerTitle"), viewerCn = $("#viewerCn"), viewerSeries = $("#viewerSeries");
+  const viewerDesc = $("#viewerDesc"), viewerCount = $("#viewerCount");
+  const viewerClose = $("#viewerClose"), viewerPrev = $("#viewerPrev"), viewerNext = $("#viewerNext");
+  const viewerBg = $("#viewerBg");
+  const filmItems = $$(".film-item");
+  const filmstrip = $("#filmstrip");
+
+  function trapFocus(container, e) {
+    const f = $$("a[href],button:not([disabled]),[tabindex]:not([tabindex='-1'])", container)
+      .filter(el => el.getClientRects().length > 0);
+    if (!f.length) return;
+    const first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+
+  /* index */
+  function openSheet() {
+    if (sheetOpen) return;
+    lastFocus = document.activeElement;
+    sheetOpen = true;
+    sheet.hidden = false;
+    document.documentElement.classList.add("is-locked");
+    document.body.classList.add("sheet-open");
+    void sheet.offsetWidth;
+    sheet.classList.add("is-open");
+    sheetClose.focus({ preventScroll: true });
+  }
+  function closeSheet(restore = true) {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    sheet.classList.remove("is-open");
+    document.documentElement.classList.remove("is-locked");
+    document.body.classList.remove("sheet-open");
+    setTimeout(() => { if (!sheetOpen) sheet.hidden = true; }, 500);
+    if (restore && lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  indexBtn.addEventListener("click", openSheet);
+  sheetClose.addEventListener("click", () => closeSheet());
+  sheet.addEventListener("click", e => { if (e.target === sheet) closeSheet(); });
+
+  /* viewer */
+  function setViewerContent(i) {
+    const w = works[i];
+    current = i;
+    viewerImg.src = w.full;
+    viewerImg.width = w.w;
+    viewerImg.height = w.h;
+    viewerImg.alt = w.alt;
+    viewerTitle.textContent = w.title;
+    viewerCn.textContent = w.cn;
+    viewerSeries.textContent = `${w.series} · ${w.seriesEn}`;
+    viewerDesc.textContent = w.desc;
+    viewerCount.textContent = `${String(i + 1).padStart(2, "0")} / ${String(works.length).padStart(2, "0")}`;
+    filmItems.forEach((b, n) => {
+      b.classList.toggle("is-active", n === i);
+      b.setAttribute("aria-current", n === i ? "true" : "false");
+    });
+    const active = filmItems[i];
+    if (active && filmstrip) {
+      const target = active.offsetLeft - (filmstrip.clientWidth - active.clientWidth) / 2;
+      filmstrip.scrollTo({ left: Math.max(0, target), behavior: reduceMotion ? "auto" : "smooth" });
+    }
+  }
+  const decode = img => {
+    if (img.decode) return img.decode().catch(() => {});
+    return new Promise(r => { if (img.complete) r(); else img.addEventListener("load", r, { once: true }); });
+  };
+  function preloadAround(i) {
+    [1, -1].forEach(d => { const w = works[(i + d + works.length) % works.length]; const im = new Image(); im.src = w.full; });
+  }
+  async function openViewer(id, { push = true, source = null, trigger = null, animate = true } = {}) {
+    const i = indexOf(id);
+    if (i < 0) return;
+    const cameFromSheet = trigger ? sheet.contains(trigger) : false;
+    if (sheetOpen) { closeSheet(false); }
+    if (viewerOpen) { setViewerContent(i); return; }
+    lastFocus = cameFromSheet ? indexBtn : (trigger || document.activeElement);
+    viewerOpen = true;
+    viewer.hidden = false;
+    setViewerContent(i);
+    document.documentElement.classList.add("is-locked");
+    document.body.classList.add("viewer-open");
+    void viewer.offsetWidth;
+    viewer.classList.add("is-open");
+    viewerClose.focus({ preventScroll: true });
+    if (push) history.pushState({ work: id }, "", "#" + id);
+    await decode(viewerImg);
+    if (animate && !reduceMotion && source) {
+      const first = source.getBoundingClientRect();
+      const last = viewerImg.getBoundingClientRect();
+      if (first.width && last.width) {
+        viewerImg.getAnimations().forEach(a => a.cancel());
+        const dx = first.left - last.left, dy = first.top - last.top;
+        const sx = first.width / last.width, sy = first.height / last.height;
+        viewerImg.animate([
+          { transformOrigin: "top left", transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` },
+          { transformOrigin: "top left", transform: "none" }
+        ], { duration: innerWidth < 700 ? 520 : 720, easing: "cubic-bezier(.2,.7,.1,1)" });
+      }
+    }
+    preloadAround(i);
+  }
+  function closeViewer({ restore = true } = {}) {
+    if (!viewerOpen) return;
+    viewerOpen = false;
+    const w = works[current];
+    const source = w ? document.querySelector(`.plate-link[data-work="${w.id}"] .media img`) : null;
+    viewerImg.getAnimations().forEach(a => a.cancel());
+    if (source && !reduceMotion) {
+      const first = viewerImg.getBoundingClientRect();
+      const last = source.getBoundingClientRect();
+      if (last.bottom > 0 && last.top < innerHeight && last.width) {
+        const dx = last.left - first.left, dy = last.top - first.top;
+        const sx = last.width / first.width, sy = last.height / first.height;
+        viewerImg.animate([
+          { transformOrigin: "top left", transform: "none" },
+          { transformOrigin: "top left", transform: `translate(${dx}px,${dy}px) scale(${sx},${sy})` }
+        ], { duration: 520, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+      }
+    }
+    viewer.classList.remove("is-open");
+    document.documentElement.classList.remove("is-locked");
+    document.body.classList.remove("viewer-open");
+    const stillHash = location.hash && byId.has(location.hash.slice(1));
+    if (stillHash) history.replaceState(null, "", location.pathname + location.search);
+    setTimeout(() => {
+      if (!viewerOpen) { viewer.hidden = true; viewerImg.getAnimations().forEach(a => a.cancel()); }
+    }, 520);
+    if (restore && lastFocus) lastFocus.focus({ preventScroll: true });
+  }
+  async function switchTo(i, dir = 0) {
+    if (!viewerOpen || switching || i === current) return;
+    switching = true;
+    const out = viewerImg.animate([
+      { opacity: 1, transform: "none" },
+      { opacity: 0, transform: `translateX(${-dir * 16}px)` }
+    ], { duration: 180, easing: "ease", fill: "forwards" });
+    await new Promise(r => setTimeout(r, 170));
+    setViewerContent(i);
+    if (location.hash) history.replaceState({ work: works[i].id }, "", "#" + works[i].id);
+    await decode(viewerImg);
+    out.cancel();
+    viewerImg.animate([
+      { opacity: 0, transform: `translateX(${dir * 16}px)` },
+      { opacity: 1, transform: "none" }
+    ], { duration: 420, easing: "cubic-bezier(.2,.7,.1,1)" });
+    preloadAround(i);
+    switching = false;
+  }
+  function step(dir) {
+    switchTo((current + dir + works.length) % works.length, dir);
+  }
+  viewerClose.addEventListener("click", () => closeViewer());
+  viewerPrev.addEventListener("click", () => step(-1));
+  viewerNext.addEventListener("click", () => step(1));
+  viewerBg.addEventListener("click", () => closeViewer());
+  viewerStage.addEventListener("click", e => { if (e.target === viewerStage) closeViewer(); });
+  filmItems.forEach((b, i) => b.addEventListener("click", () => {
+    switchTo(i, i > current ? 1 : -1);
+  }));
+
+  let swipeX = null;
+  viewerStage.addEventListener("pointerdown", e => {
+    if (e.pointerType === "mouse") return;
+    swipeX = e.clientX;
+  });
+  viewerStage.addEventListener("pointerup", e => {
+    if (swipeX == null) return;
+    const dx = e.clientX - swipeX;
+    swipeX = null;
+    if (Math.abs(dx) > 48) step(dx < 0 ? 1 : -1);
+  });
+
+  document.addEventListener("keydown", e => {
+    if (viewerOpen) {
+      if (e.key === "Escape") { e.preventDefault(); closeViewer(); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+      else if (e.key === "Tab") trapFocus(viewer, e);
+    } else if (sheetOpen) {
+      if (e.key === "Escape") { e.preventDefault(); closeSheet(); }
+      else if (e.key === "Tab") trapFocus(sheet, e);
+    }
+  });
+
+  /* openers */
+  $$(".plate-link, .sheet-item, .screen").forEach(el => {
+    el.addEventListener("click", e => {
+      const id = el.dataset.work;
+      if (!id) return;
+      e.preventDefault();
+      const source = el.classList.contains("screen")
+        ? $(".hero-slide.is-active")
+        : $("img", el);
+      openViewer(id, { source, trigger: el, animate: true });
+    });
+  });
+
+  /* hash deep links */
+  function syncFromHash() {
+    const id = location.hash ? location.hash.slice(1) : "";
+    if (byId.has(id) && !viewerOpen) openViewer(id, { push: false, source: null, animate: false });
+    else if (!byId.has(id) && viewerOpen) closeViewer({ restore: false });
+  }
+  addEventListener("popstate", syncFromHash);
+  if (location.hash && byId.has(location.hash.slice(1))) {
+    setTimeout(() => syncFromHash(), 60);
+  }
+})();
+</script>
+</body>
+</html>
