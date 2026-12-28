@@ -564,6 +564,36 @@
     .cursor{display:none}
     .plate{transform:none!important}
   }
+
+  /* ---------- 复习站 · 新板块 ---------- */
+  .review{position:relative;padding:clamp(56px,8vw,110px) clamp(20px,5vw,64px);border-top:1px solid var(--line)}
+  .review-inner{max-width:1240px;margin:0 auto}
+  .review-kicker{display:flex;align-items:center;gap:14px;margin-bottom:20px;font-size:10.5px;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+  .review-kicker::before{content:"";width:34px;height:1px;background:var(--gold);opacity:.7}
+  .review-kicker span:last-child{color:var(--muted)}
+  .review-card{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,.75fr);gap:clamp(24px,4vw,56px);align-items:center;padding:clamp(26px,4.2vw,56px);border:1px solid var(--line-strong);background:linear-gradient(125deg,rgba(194,168,120,.13),rgba(238,232,221,.025) 56%,rgba(194,168,120,.04));overflow:hidden}
+  .review-card::after{content:"";position:absolute;right:-90px;top:-110px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(194,168,120,.18);box-shadow:0 0 0 34px rgba(194,168,120,.035),0 0 0 72px rgba(194,168,120,.025);pointer-events:none}
+  .review-copy{position:relative;z-index:1}
+  .review-copy h2{display:flex;flex-direction:column;gap:8px;margin:0;font-weight:400}
+  .r-en{font-family:var(--serif-en);font-size:clamp(30px,4.4vw,58px);letter-spacing:.08em;line-height:1;color:var(--paper)}
+  .r-cn{font-family:var(--serif-cn);font-size:clamp(23px,2.8vw,36px);letter-spacing:.2em;line-height:1.3;color:var(--gold)}
+  .r-lead{margin:22px 0 0;font-family:var(--serif-cn);font-size:clamp(17px,1.6vw,21px);line-height:1.7;color:var(--paper);letter-spacing:.04em}
+  .r-desc{max-width:37em;margin:10px 0 0;font-size:13.5px;line-height:2;color:var(--muted)}
+  .r-stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px;font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
+  .r-stats span{display:inline-flex;align-items:baseline;gap:7px}
+  .r-stats b{font-family:var(--serif-en);font-size:25px;font-weight:400;color:var(--gold);letter-spacing:.02em}
+  .r-cta{display:inline-flex;align-items:center;gap:12px;margin-top:30px;padding:13px 26px;border:1px solid var(--gold);color:var(--gold);font-size:12px;letter-spacing:.18em;transition:background .3s var(--ease),color .3s var(--ease),gap .3s var(--ease)}
+  .r-cta:hover,.r-cta:focus-visible{background:var(--gold);color:var(--ink);gap:18px}
+  .review-art{position:relative;display:flex;flex-direction:column;align-items:center;gap:18px;z-index:1}
+  .r-book{width:min(190px,52vw);aspect-ratio:3/4.1;padding:22px 18px;display:flex;flex-direction:column;justify-content:space-between;background:#7d2a1f;color:#fff4ec;border-radius:4px 12px 12px 4px;box-shadow:16px 20px 36px rgba(0,0,0,.45),inset 6px 0 0 rgba(0,0,0,.18);transform:rotate(3.5deg);position:relative}
+  .r-book::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:1px;background:rgba(255,244,236,.32)}
+  .r-book span{font-family:var(--serif-cn);font-size:clamp(19px,2vw,25px);font-weight:400;line-height:1.5;letter-spacing:.06em;margin-top:auto}
+  .r-book small{margin-top:12px;font-size:10px;letter-spacing:.14em;border:1px solid rgba(255,244,236,.45);padding:3px 8px;align-self:flex-start}
+  .r-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+  .r-chips span{padding:5px 11px;border:1px solid var(--line-strong);border-radius:999px;font-size:10.5px;letter-spacing:.1em;color:var(--paper-dim);background:rgba(10,9,8,.55)}
+  @media (max-width: 900px){.review-card{grid-template-columns:1fr}.review-art{flex-direction:row;justify-content:flex-start;flex-wrap:wrap}.r-book{width:120px;padding:14px 12px}.r-book span{font-size:15px}.r-book small{font-size:8.5px;margin-top:6px}.r-chips{flex-direction:column;align-items:flex-start}}
+  @media (max-width: 520px){.review{padding:48px 18px}.review-art{display:none}.r-cta{width:100%;justify-content:space-between}}
+
 </style>
 <noscript>
 <style>
@@ -630,6 +660,25 @@
     <div class="prologue-inner reveal">
       <p class="prologue-lead">三十二帧，来自三十二部并不存在的电影。</p>
       <p class="prologue-body">没有前后，也没有解释。它们只是停在那里——光落在发梢、书页和猫的背上，像闭眼之后仍然留在视野里的残像。</p>
+    </div>
+  </section>
+
+  <section class="review" id="review" data-chapter="复习" data-cn="REVIEW">
+    <div class="review-inner reveal">
+      <div class="review-kicker"><span>新板块</span><span>Review Station</span></div>
+      <div class="review-card">
+        <div class="review-copy">
+          <h2><span class="r-en">MAYUAN</span><span class="r-cn">考点反查</span></h2>
+          <p class="r-lead">从一道题，回到一本书。</p>
+          <p class="r-desc">《马克思主义基本原理（2023年版）》94 个考点精讲，1,455 道客观题逐题反查，错题本、易混辨析与立即判题。登录后学习进度云端同步，换一台设备也能接着学。</p>
+          <div class="r-stats"><span><b>94</b>考点</span><span><b>1,455</b>道题</span><span><b>27</b>易混辨析</span><span><b>云</b>同步进度</span></div>
+          <a class="r-cta" href="./mayuan/"><span>进入复习站</span><span aria-hidden="true">→</span></a>
+        </div>
+        <div class="review-art" aria-hidden="true">
+          <div class="r-book"><span>马克思主义<br>基本原理</span><small>2023 年版</small></div>
+          <div class="r-chips"><span>考点精讲</span><span>逐题反查</span><span>立即判题</span><span>云端同步</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1122,6 +1171,7 @@
       <p>三十二帧，2026。</p>
       <p class="credit">画面由 Krea 2 生成。</p>
       <p>© 2026 ztm-njau</p>
+      <p><a class="top-link" href="./mayuan/">复习站 · 马原考点反查 →</a></p>
       <a class="top-link" href="#top">回到顶部</a>
     </div>
   </div>
